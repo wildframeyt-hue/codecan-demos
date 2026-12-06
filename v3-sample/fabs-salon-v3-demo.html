@@ -314,7 +314,7 @@
     heroContent.style.transform = 'translateY(' + (-p * 170).toFixed(0) + 'px) rotateX(' + rot.toFixed(1) + 'deg) rotateZ(' + (-p * 2).toFixed(1) + 'deg) translateZ(' + (-p * 220).toFixed(0) + 'px)';
     heroContent.style.opacity = fade.toFixed(2);
     heroContent.style.filter = 'blur(' + (Math.max(0, p - 0.4) * 8).toFixed(1) + 'px)';
-    var s2 = clamp((p - 0.45) / 0.3, 0, 1);
+    var s2 = clamp((p - 0.62) / 0.25, 0, 1); // story line appears only after the title has mostly gone, so they never overlap
     heroScene2.style.opacity = s2.toFixed(2);
     heroScene2.style.transform = 'translateY(-50%) translateY(' + ((1 - s2) * 70).toFixed(0) + 'px) scale(' + (0.94 + s2 * 0.06).toFixed(3) + ')';
     scrollHint.style.opacity = String(Math.max(0.85 - (window.scrollY || 0) / 220, 0));
