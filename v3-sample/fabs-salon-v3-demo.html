@@ -63,8 +63,8 @@
   .macro { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; perspective: 1000px; }
   .macro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; filter: saturate(.9) contrast(1.08); }
   .macro .cap { position: relative; z-index: 2; color: #fff; text-align: center; padding: 0 24px; will-change: transform, opacity; }
-  .macro .cap .line { font-size: clamp(30px, 6vw, 54px); line-height: 1.15; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
-  .macro .cap .small { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; opacity: .85; margin-bottom: 14px; }
+  .macro .cap .line { font-size: clamp(30px, 6vw, 54px); line-height: 1.15; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 4px 30px rgba(0,0,0,.6); }
+  .macro .cap .small { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; opacity: .95; margin-bottom: 14px; background: rgba(0,0,0,.45); display: inline-block; padding: 6px 16px; border-radius: 999px; }
 
   /* ---------- sections / 3D reveal ---------- */
   .section { max-width: 1020px; margin: 0 auto; padding: 64px 20px; perspective: 1200px; scroll-margin-top: 70px; }
@@ -89,7 +89,7 @@
   .card .price { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--accent); transform: translateZ(30px); }
 
   /* ---------- gallery: macro zoom + cover-flow, scroll-scrubbed ---------- */
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; perspective: 1100px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; perspective: 1100px; }
   .g-item { position: relative; border-radius: 16px; overflow: hidden; height: 240px; box-shadow: 0 2px 14px rgba(0,0,0,.1); cursor: pointer; transform-style: preserve-3d; transition: box-shadow .45s ease; will-change: transform; }
   .g-item img { width: 100%; height: 100%; object-fit: cover; }
   .g-item:hover { box-shadow: 0 20px 40px rgba(0,0,0,.22); }
@@ -307,9 +307,9 @@
     // 1) PINNED HERO: image zooms + turns in 3D, watermark scales away,
     //    title tilts away with blur, story line fades in, chips float in depth.
     heroMedia.style.transform = 'translateY(' + (p * -60).toFixed(0) + 'px) scale(' + (1.06 + p * 0.46).toFixed(3) + ') rotateY(' + (-p * 18).toFixed(1) + 'deg)';
-    heroContent.style.transform = 'translateY(' + (-p * 170).toFixed(0) + 'px) rotateX(' + (p * 24).toFixed(1) + 'deg) translateZ(' + (-p * 140).toFixed(0) + 'px)';
-    heroContent.style.opacity = clamp(1 - p * 2.4, 0, 1).toFixed(2);
-    heroContent.style.filter = 'blur(' + (p * 6).toFixed(1) + 'px)';
+    heroContent.style.transform = 'translateY(' + (-p * 170).toFixed(0) + 'px) rotateX(' + (p * 42).toFixed(1) + 'deg) rotateZ(' + (-p * 2).toFixed(1) + 'deg) translateZ(' + (-p * 220).toFixed(0) + 'px)';
+    heroContent.style.opacity = clamp(1 - p * 1.8, 0, 1).toFixed(2);
+    heroContent.style.filter = 'blur(' + (p * 5).toFixed(1) + 'px)';
     var s2 = clamp((p - 0.45) / 0.3, 0, 1);
     heroScene2.style.opacity = s2.toFixed(2);
     heroScene2.style.transform = 'translateY(-50%) translateY(' + ((1 - s2) * 70).toFixed(0) + 'px) scale(' + (0.94 + s2 * 0.06).toFixed(3) + ')';
@@ -336,12 +336,15 @@
       card.style.opacity = (0.15 + stagger * 0.85).toFixed(2);
     });
 
-    // 3) GALLERY MACRO ZOOM + cover-flow: up to ~1.9x at screen centre.
+    // 3) GALLERY MACRO ZOOM + cover-flow: zooms toward you at screen centre,
+    //    then settles flat into the grid (centred card paints on top so its
+    //    label is never clipped by a neighbour).
     galleryItems.forEach(function (it) {
       var gr = it.getBoundingClientRect();
       var c = (gr.top + gr.height / 2 - vh / 2) / vh;
-      var zoom = 1 + Math.max(0, 0.9 - Math.abs(c) * 1.4);
-      var tilt = clamp(c * 26, -13, 13);
+      var zoom = 1 + Math.max(0, 0.45 - Math.abs(c) * 0.7);
+      var tilt = clamp(c * 20, -10, 10);
+      it.style.zIndex = String(10 - Math.round(Math.abs(c) * 10));
       it.style.transform = 'perspective(900px) rotateY(' + (-tilt).toFixed(1) + 'deg) rotateX(' + (tilt * 0.4).toFixed(1) + 'deg) scale(' + zoom.toFixed(3) + ') translateZ(' + (Math.max(0, 30 - Math.abs(c) * 60)).toFixed(0) + 'px)';
     });
 
