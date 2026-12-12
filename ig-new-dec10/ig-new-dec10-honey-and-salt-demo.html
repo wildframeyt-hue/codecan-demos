@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Honey & Salt — Small-Batch Bakes & Cookies</title>
+<title>Honey &amp; Salt — Small-Batch Bakes &amp; Cookies — Lahore</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root { --accent: #d84315; --accent2: #8fa98f; }
+  :root { --accent: #7b5e3a; --accent2: #a8d8ea; }
   html { scroll-behavior: smooth; }
   body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #222; background: #fffaf7; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
@@ -33,7 +33,11 @@
   .hero-stage { height: 320vh; position: relative; }
   .hero { position: sticky; top: 0; height: 100vh; min-height: 540px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; background: linear-gradient(135deg, var(--accent), var(--accent2)); perspective: 1100px; }
   .hero-media { position: absolute; inset: -14% 0; will-change: transform; }
-  .hero-img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.08); }
+  .hero-watermark { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: clamp(90px, 22vw, 260px); font-weight: 700; color: rgba(255,255,255,.07); letter-spacing: .02em; white-space: nowrap; pointer-events: none; will-change: transform, opacity; }
+  .hero-chip { position: absolute; z-index: 3; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 1px; will-change: transform; }
+  .hero-chip.c1 { top: 18%; left: 7%; }
+  .hero-chip.c2 { bottom: 22%; right: 6%; }
   .hero-shade { position: absolute; inset: 0; background:
     radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0,0,0,.55), transparent 60%),
     radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255,255,255,.14), transparent 55%),
@@ -54,8 +58,16 @@
   .blob.b2 { width: 90px; height: 90px; background: #fff; top: 62%; right: 8%; }
   .blob.b3 { width: 60px; height: 60px; background: var(--accent); bottom: 10%; left: 14%; }
 
+  /* ---------- macro zoom scene (Obsidan-style "read it by touch") ---------- */
+  .macro-stage { height: 220vh; position: relative; }
+  .macro { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; perspective: 1000px; }
+  .macro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; filter: saturate(.9) contrast(1.08); }
+  .macro .cap { position: relative; z-index: 2; color: #fff; text-align: center; padding: 34px 44px; will-change: transform, opacity; background: radial-gradient(ellipse at center, rgba(0,0,0,.5), rgba(0,0,0,.18) 60%, transparent 75%); border-radius: 24px; }
+  .macro .cap .line { font-size: clamp(30px, 6vw, 54px); line-height: 1.15; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 4px 30px rgba(0,0,0,.6); }
+  .macro .cap .small { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; opacity: .95; margin-bottom: 14px; background: rgba(0,0,0,.45); display: inline-block; padding: 6px 16px; border-radius: 999px; }
+
   /* ---------- sections / 3D reveal ---------- */
-  .section { max-width: 1020px; margin: 0 auto; padding: 64px 20px; perspective: 1200px; }
+  .section { max-width: 1020px; margin: 0 auto; padding: 64px 20px; perspective: 1200px; scroll-margin-top: 70px; }
   .section h2 { text-align: center; font-size: 32px; margin-bottom: 8px; color: #222; }
   .section .sub { text-align: center; color: #666; margin-bottom: 32px; }
   .reveal { opacity: 0; transform: translateY(46px) rotateX(16deg) translateZ(-90px); transform-origin: center top; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
@@ -77,7 +89,7 @@
   .card .price { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--accent); transform: translateZ(30px); }
 
   /* ---------- gallery: macro zoom + cover-flow, scroll-scrubbed ---------- */
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; perspective: 1100px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; perspective: 1100px; }
   .g-item { position: relative; border-radius: 16px; overflow: hidden; height: 240px; box-shadow: 0 2px 14px rgba(0,0,0,.1); cursor: pointer; transform-style: preserve-3d; transition: box-shadow .45s ease; will-change: transform; }
   .g-item img { width: 100%; height: 100%; object-fit: cover; }
   .g-item:hover { box-shadow: 0 20px 40px rgba(0,0,0,.22); }
@@ -119,29 +131,32 @@
 <body>
 
 <header class="header" id="top">
-  <div class="logo">Honey & Salt<span>Lahore, Pakistan</span></div>
+  <div class="logo">Honey &amp; Salt<span>Lahore</span></div>
   <nav class="nav-links">
     <a href="#services">What We Offer</a>
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="btn" href="https://www.instagram.com/honeyandsaltofficial">WhatsApp Order</a>
+  <a class="btn" href="https://instagram.com/honeyandsaltofficial">DM on Instagram</a>
 </header>
 
 <!-- CINEMATIC SCROLL HERO: pinned stage, the image zooms + turns in 3D as you scroll -->
 <div class="hero-stage" id="heroStage">
   <section class="hero" id="hero">
-    <div class="hero-media" id="heroMedia"><img class="hero-img" src="images/ig-new-dec10-honey-and-salt/hero.jpg" alt="Honey & Salt — Small-Batch Bakes & Cookies"></div>
+    <div class="hero-media" id="heroMedia"><img class="hero-img" src="images/ig-new-dec10-honey-and-salt/hero.jpg" alt="Honey &amp; Salt — Small-Batch Bakes &amp; Cookies — Lahore"></div>
     <div class="hero-shade"></div><div class="hero-smoke"></div>
+    <div class="hero-watermark serif" id="heroWatermark">Honey &amp; Salt</div>
+    <div class="hero-chip c1" id="heroChip1">Lahore</div>
+    <div class="hero-chip c2" id="heroChip2">Small-Batch Bakes &amp; Cookies — Lahore</div>
     <div class="blob b1" data-depth="30"></div><div class="blob b2" data-depth="55"></div><div class="blob b3" data-depth="80"></div>
     <div class="hero-content" id="heroContent">
-      <div class="hero-eyebrow">Lahore, Pakistan &mdash; Small-Batch Bakes & Cookies</div>
-      <h1 class="serif">Small-Batch Bakes & Cookies in Lahore</h1>
-      <p>Fresh from scratch, always — small batch bakes with a cult following in Lahore. New shop opening soon. DM to order.</p>
-      <a class="btn btn-light btn-pulse" href="https://www.instagram.com/honeyandsaltofficial">Order on WhatsApp</a>
+      <div class="hero-eyebrow">Lahore &mdash; Small-Batch Bakes &amp; Cookies — Lahore</div>
+      <h1 class="serif">Small-Batch Bakes &amp; Cookies in Lahore</h1>
+      <p>Fresh from scratch, always — small batch bakes with a cult following in Lahore, Houston &amp; Dubai. DM to order.</p>
+      <a class="btn btn-light btn-pulse" href="https://instagram.com/honeyandsaltofficial">DM on Instagram</a>
     </div>
     <div class="hero-scene2" id="heroScene2">
-      <div class="line serif">Fresh from scratch, always — small batch bakes with a cult following in Lahore. New shop opening soon. DM to order. <span class="gold">&mdash; Honey & Salt</span></div>
+      <div class="line serif">Fresh from scratch, always — small batch bakes with a cult following in Lahore, Houston &amp; Dubai. DM to order. <span class="gold">&mdash; Honey &amp; Salt</span></div>
     </div>
     <div class="scroll-hint" id="scrollHint">Scroll &#8595;</div>
   </section>
@@ -149,18 +164,20 @@
 
 <section class="section reveal">
   <div class="stats">
-    <div class="stat"><div class="num" data-count="26371" data-decimals="0" data-suffix="">0</div><div class="lbl">Instagram Followers</div></div>
-    <div class="stat"><div class="num" data-count="57" data-decimals="0" data-suffix="">0</div><div class="lbl">Posts</div></div>  </div>
+    <div class="stat"><div class="num" data-count="26874" data-decimals="0" data-suffix="">26874</div><div class="lbl">Instagram Followers</div></div>
+    <div class="stat"><div class="num" data-count="59" data-decimals="0" data-suffix="">59</div><div class="lbl">Posts</div></div>
+  </div>
 </section>
 
 <section class="section reveal" id="services">
   <h2 class="serif">What We Offer</h2>
-  <p class="sub">Order in a minute — DM or WhatsApp us.</p>
+  <p class="sub">Order in a minute — DM us on Instagram.</p>
   <div class="grid" id="servicesGrid">
-    <div class="card"><h3>Cookies</h3><p>Small-batch cookies, baked fresh from scratch.</p></div>
-    <div class="card"><h3>Brownies</h3><p>Fudgy brownies, made with love.</p></div>
-    <div class="card"><h3>Banana Bread</h3><p>Banana bread & seasonal bakes.</p></div>
-    <div class="card"><h3>Dessert Platters</h3><p>Dessert platters for gatherings & gifting.</p></div>  </div>
+    <div class="card"><h3>Cookies</h3><p>Small-batch cookies, baked fresh from scratch.</p><span class="price">DM to Order</span></div>
+    <div class="card"><h3>Brownies</h3><p>Fudgy brownies, made with love.</p><span class="price">DM to Order</span></div>
+    <div class="card"><h3>Banana Bread</h3><p>Banana bread &amp; seasonal bakes.</p><span class="price">DM to Order</span></div>
+    <div class="card"><h3>Dessert Platters</h3><p>Dessert platters for gatherings &amp; gifting.</p><span class="price">DM to Order</span></div>
+  </div>
 </section>
 
 <section class="section reveal" id="gallery">
@@ -171,34 +188,46 @@
     <div class="g-item"><img src="images/ig-new-dec10-honey-and-salt/2.jpg" alt="Fudgy Brownies"><div class="cap">Fudgy Brownies</div></div>
     <div class="g-item"><img src="images/ig-new-dec10-honey-and-salt/3.jpg" alt="Banana Bread"><div class="cap">Banana Bread</div></div>
     <div class="g-item"><img src="images/ig-new-dec10-honey-and-salt/4.jpg" alt="Dessert Platter"><div class="cap">Dessert Platter</div></div>
-    <div class="g-item"><img src="images/ig-new-dec10-honey-and-salt/5.jpg" alt="Fresh Bakes"><div class="cap">Fresh Bakes</div></div>  </div>
+    <div class="g-item"><img src="images/ig-new-dec10-honey-and-salt/5.jpg" alt="Fresh Bakes"><div class="cap">Fresh Bakes</div></div>
+  </div>
 </section>
 
+<!-- MACRO SCENE: the hero image zooms to an extreme close-up as you scroll -->
+<div class="macro-stage" id="macroStage">
+  <section class="macro" id="macro">
+    <img id="macroImg" src="images/ig-new-dec10-honey-and-salt/hero.jpg" alt="Honey &amp; Salt — close up">
+    <div class="cap" id="macroCap">
+      <div class="small">Look closer</div>
+      <div class="line serif">Every detail, made to be remembered.</div>
+    </div>
+  </section>
+</div>
+
 <section class="story reveal">
-  <div class="line serif">Some places are made to blend in.<br><span class="gold">Honey & Salt was made to be remembered.</span></div>
+  <div class="line serif">Some places are made to blend in.<br><span class="gold">Honey &amp; Salt was made to be remembered.</span></div>
 </section>
 
 <section class="section reveal">
   <h2 class="serif">How to Order</h2>
   <p class="sub">It takes less than a minute</p>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h3>Pick your favourite</h3><p>Choose from the menu or packages above.</p></div>
-    <div class="step"><div class="step-num">2</div><h3>WhatsApp us</h3><p>Tap the WhatsApp button and send your order.</p></div>
-    <div class="step"><div class="step-num">3</div><h3>We deliver</h3><p>Fast delivery across Lahore, Pakistan — fresh and on time.</p></div>
+    <div class="step"><div class="step-num">1</div><h3>Pick your favourite</h3><p>Choose from the bakes above.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>DM us</h3><p>Tap the button and send us a DM.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>We deliver</h3><p>Fresh bakes across Lahore — fresh and on time.</p></div>
   </div>
 </section>
 
 <section class="cta reveal">
   <h2 class="serif">Ready to order?</h2>
-  <p>Message us on WhatsApp now — we reply fast.</p>
-  <a class="btn btn-pulse" href="https://www.instagram.com/honeyandsaltofficial">Chat on WhatsApp</a>
+  <p>DM us on Instagram now — we reply fast.</p>
+  <a class="btn btn-pulse" href="https://instagram.com/honeyandsaltofficial">DM on Instagram</a>
 </section>
 
 <section class="section contact reveal" id="contact">
   <h2 class="serif">Contact Us</h2>
-  <p>WhatsApp: <a href="https://www.instagram.com/honeyandsaltofficial">@honeyandsaltofficial</a></p>
+  <p>Instagram DM: <a href="https://instagram.com/honeyandsaltofficial">@honeyandsaltofficial</a></p>
   <p>Instagram: <a href="https://www.instagram.com/honeyandsaltofficial">@honeyandsaltofficial</a></p>
-  <p>Lahore, Pakistan, Pakistan</p>
+  <p>Lahore, Pakistan</p>
 </section>
 
 <footer>
@@ -234,74 +263,129 @@
   }, { threshold: 0.5 });
   document.querySelectorAll('.num').forEach(function (el) { cio.observe(el); });
 
-  // ---- CINEMATIC 3D SCROLL: everything below is scrubbed by scroll position ----
+  // ---- CINEMATIC 3D SCROLL: smoothed scrub (lerped, GSAP-style weighted feel) ----
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroStage = document.getElementById('heroStage');
   var heroMedia = document.getElementById('heroMedia');
   var heroContent = document.getElementById('heroContent');
   var heroScene2 = document.getElementById('heroScene2');
   var scrollHint = document.getElementById('scrollHint');
+  var heroWatermark = document.getElementById('heroWatermark');
+  var heroChip1 = document.getElementById('heroChip1');
+  var heroChip2 = document.getElementById('heroChip2');
   var blobs = document.querySelectorAll('.blob');
   var servicesGrid = document.getElementById('servicesGrid');
   var serviceCards = document.querySelectorAll('#servicesGrid .card');
   var galleryItems = document.querySelectorAll('.g-item');
-  var ticking = false;
+  var macroStage = document.getElementById('macroStage');
+  var macroImg = document.getElementById('macroImg');
+  var macroCap = document.getElementById('macroCap');
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
-  function onScroll3d() {
+  // Targets (from scroll position) and current (smoothed) values.
+  var T = { hero: 0, svc: 0, macro: 0 }, C = { hero: 0, svc: 0, macro: 0 };
+  function computeTargets() {
     var y = window.scrollY || 0;
     var vh = window.innerHeight || 800;
-
-    // 1) PINNED HERO: p = 0..1 across the 320vh stage.
-    //    Image zooms in + turns in 3D, title tilts away, story line fades in.
     var stageH = heroStage.offsetHeight - vh;
-    var p = stageH > 0 ? clamp(y / stageH, 0, 1) : 0;
-    heroMedia.style.transform = 'translateY(' + (p * -60).toFixed(0) + 'px) scale(' + (1.06 + p * 0.42).toFixed(3) + ') rotateY(' + (-p * 16).toFixed(1) + 'deg)';
-    var fadeOut = clamp(1 - p * 2.6, 0, 1);
-    heroContent.style.transform = 'translateY(' + (-p * 150).toFixed(0) + 'px) rotateX(' + (p * 12).toFixed(1) + 'deg)';
-    heroContent.style.opacity = fadeOut.toFixed(2);
-    var s2 = clamp((p - 0.45) / 0.3, 0, 1); // story line appears in the 2nd half
+    T.hero = stageH > 0 ? clamp(y / stageH, 0, 1) : 0;
+    if (servicesGrid) {
+      var r = servicesGrid.getBoundingClientRect();
+      T.svc = clamp((vh - r.top) / (vh * 0.9), 0, 1);
+    }
+    if (macroStage) {
+      var m = macroStage.getBoundingClientRect();
+      T.macro = clamp((vh - m.top) / (vh + m.height - vh), 0, 1);
+    }
+  }
+  function applyFrame() {
+    var vh = window.innerHeight || 800;
+    var p = C.hero, q = C.svc, m = C.macro;
+
+    // 1) PINNED HERO: image zooms + turns in 3D, watermark scales away,
+    //    title tilts away with blur, story line fades in, chips float in depth.
+    heroMedia.style.transform = 'translateY(' + (p * -60).toFixed(0) + 'px) scale(' + (1.06 + p * 0.46).toFixed(3) + ') rotateY(' + (-p * 18).toFixed(1) + 'deg)';
+    // Title tilts away FIRST (rotation front-loaded), and only starts fading
+    // once the tilt is already big — so the 3D turn is unmistakable.
+    var rot = 42 * Math.min(p * 1.8, 1);
+    var fade = p < 0.55 ? 1 : 1 - (p - 0.55) / 0.45;
+    heroContent.style.transform = 'translateY(' + (-p * 170).toFixed(0) + 'px) rotateX(' + rot.toFixed(1) + 'deg) rotateZ(' + (-p * 2).toFixed(1) + 'deg) translateZ(' + (-p * 220).toFixed(0) + 'px)';
+    heroContent.style.opacity = fade.toFixed(2);
+    heroContent.style.filter = 'blur(' + (Math.max(0, p - 0.4) * 8).toFixed(1) + 'px)';
+    var s2 = clamp((p - 0.62) / 0.25, 0, 1); // story line appears only after the title has mostly gone, so they never overlap
     heroScene2.style.opacity = s2.toFixed(2);
     heroScene2.style.transform = 'translateY(-50%) translateY(' + ((1 - s2) * 70).toFixed(0) + 'px) scale(' + (0.94 + s2 * 0.06).toFixed(3) + ')';
-    scrollHint.style.opacity = String(Math.max(0.85 - y / 220, 0));
+    scrollHint.style.opacity = String(Math.max(0.85 - (window.scrollY || 0) / 220, 0));
+    if (heroWatermark) {
+      heroWatermark.style.transform = 'translate(-50%,-50%) scale(' + (1 + p * 0.55).toFixed(3) + ')';
+      heroWatermark.style.opacity = (1 - p * 1.6).toFixed(2);
+    }
+    if (heroChip1) heroChip1.style.transform = 'translateY(' + (-p * 130).toFixed(0) + 'px) rotateY(' + (p * 22).toFixed(1) + 'deg)';
+    if (heroChip2) heroChip2.style.transform = 'translateY(' + (p * 110).toFixed(0) + 'px) rotateY(' + (-p * 22).toFixed(1) + 'deg)';
     blobs.forEach(function (b) {
       var d = parseFloat(b.getAttribute('data-depth') || '40');
       b.style.translate = '0 ' + (p * d * 2).toFixed(0) + 'px';
     });
 
-    // 2) SERVICES DECONSTRUCTED: cards start stacked deep + rotated, fan out flat
-    //    as the section travels through the viewport (q = 0 stacked, 1 flat).
-    if (servicesGrid) {
-      var r = servicesGrid.getBoundingClientRect();
-      var q = clamp((vh - r.top) / (vh * 0.9), 0, 1);
-      serviceCards.forEach(function (card, i) {
-        var stagger = clamp(q * 1.4 - i * 0.12, 0, 1);
-        var z = lerp(-260, 0, stagger);
-        var rx = lerp(30, 0, stagger);
-        var ry = lerp((i % 2 === 0 ? -14 : 14), 0, stagger);
-        var sc = lerp(0.8, 1, stagger);
-        card.style.transform = 'translateZ(' + z.toFixed(0) + 'px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(2) + ')';
-        card.style.opacity = (0.25 + stagger * 0.75).toFixed(2);
-      });
-    }
-
-    // 3) GALLERY MACRO ZOOM + cover-flow: each tile zooms toward you as it
-    //    crosses the centre of the screen, tilting away above/below centre.
-    galleryItems.forEach(function (it) {
-      var gr = it.getBoundingClientRect();
-      var c = (gr.top + gr.height / 2 - vh / 2) / vh; // -0.5..0.5 around centre
-      var zoom = 1 + Math.max(0, 0.55 - Math.abs(c) * 1.1); // up to 1.55x at centre
-      var tilt = clamp(c * 26, -13, 13);
-      it.style.transform = 'perspective(900px) rotateY(' + (-tilt).toFixed(1) + 'deg) scale(' + zoom.toFixed(3) + ') translateZ(' + (Math.max(0, 30 - Math.abs(c) * 60)).toFixed(0) + 'px)';
+    // 2) SERVICES DECONSTRUCTED: deeper stack, harder fan-out.
+    serviceCards.forEach(function (card, i) {
+      var stagger = clamp(q * 1.4 - i * 0.12, 0, 1);
+      var z = lerp(-340, 0, stagger);
+      var rx = lerp(38, 0, stagger);
+      var ry = lerp((i % 2 === 0 ? -20 : 20), 0, stagger);
+      var sc = lerp(0.72, 1, stagger);
+      card.style.transform = 'translateZ(' + z.toFixed(0) + 'px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(' + sc.toFixed(2) + ')';
+      card.style.opacity = (0.15 + stagger * 0.85).toFixed(2);
     });
-    ticking = false;
+
+    // 3) GALLERY: tiles enter tilted/small and SETTLE FLAT into the grid
+    //    (section progress), with only a gentle lift as each crosses centre —
+    //    small enough that no label is ever covered by a neighbour.
+    var gallerySection = document.getElementById('gallery');
+    var gs = gallerySection ? gallerySection.getBoundingClientRect() : null;
+    var enter = gs ? clamp((vh - gs.top) / (vh * 0.55), 0, 1) : 1;
+    var exit = gs ? clamp((gs.bottom - vh * 0.2) / (vh * 0.5), 0, 1) : 1;
+    var settle = Math.min(enter, exit);
+    galleryItems.forEach(function (it, i) {
+      var gr = it.getBoundingClientRect();
+      var c = (gr.top + gr.height / 2 - vh / 2) / vh;
+      var st = clamp(settle * 1.3 - (i % 3) * 0.1, 0, 1);
+      var baseScale = lerp(0.86, 1, st);
+      var baseTilt = lerp((i % 2 === 0 ? -12 : 12), 0, st);
+      var lift = 1 + Math.max(0, 0.12 - Math.abs(c) * 0.25); // max 1.12x at centre
+      var tilt = baseTilt + clamp(c * 16, -8, 8) * st;
+      it.style.zIndex = String(10 - Math.round(Math.abs(c) * 10));
+      it.style.opacity = (0.3 + st * 0.7).toFixed(2);
+      it.style.transform = 'perspective(900px) rotateY(' + tilt.toFixed(1) + 'deg) scale(' + (baseScale * lift).toFixed(3) + ')';
+    });
+
+    // 4) MACRO SCENE: hero image zooms to an extreme close-up, caption fades in.
+    if (macroImg) {
+      macroImg.style.transform = 'scale(' + (1 + m * 1.6).toFixed(3) + ') rotateY(' + (-m * 8).toFixed(1) + 'deg)';
+    }
+    if (macroCap) {
+      var capO = m < 0.5 ? clamp(m / 0.3, 0, 1) : clamp(1 - (m - 0.7) / 0.3, 0, 1);
+      macroCap.style.opacity = capO.toFixed(2);
+      macroCap.style.transform = 'translateY(' + ((1 - capO) * 50).toFixed(0) + 'px)';
+    }
   }
+  function smoothLoop() {
+    computeTargets();
+    C.hero += (T.hero - C.hero) * 0.12;
+    C.svc += (T.svc - C.svc) * 0.14;
+    C.macro += (T.macro - C.macro) * 0.12;
+    applyFrame();
+    requestAnimationFrame(smoothLoop);
+  }
+  function onScroll3d() { computeTargets(); applyFrame(); }
   if (!reduceMotion) {
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(onScroll3d); ticking = true; }
-    }, { passive: true });
+    computeTargets();
+    C.hero = T.hero; C.svc = T.svc; C.macro = T.macro;
+    applyFrame();
+    requestAnimationFrame(smoothLoop);
     window.addEventListener('resize', onScroll3d);
+  } else {
     onScroll3d();
   }
 
