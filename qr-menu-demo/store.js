@@ -11,8 +11,19 @@ function loadMenu(){
   return MENU;
 }
 let mqttClient = null;
+let pendingPublish = {}; // topic -> payload saved before connection was ready
 function mqttPublish(topic, payload){
   if(mqttClient && mqttClient.connected) mqttClient.publish(topic, payload, {retain:true, qos:1});
+  else pendingPublish[topic] = payload; // flushed on connect, so an early order is never lost
+}
+function syncPill(state){
+  let el = document.getElementById('syncPill');
+  if(!el){
+    el = document.createElement('div'); el.id = 'syncPill';
+    el.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:99;background:rgba(20,20,24,.92);color:#fff;font:700 12px -apple-system,Segoe UI,Roboto,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18)';
+    (document.body || document.documentElement).appendChild(el);
+  }
+  el.textContent = state === 'on' ? '🟢 Live sync ON' : '🟡 Sync connect ho raha hai…';
 }
 function saveOrders(o){
   const payload = JSON.stringify(o);
@@ -29,20 +40,36 @@ function saveMenu(m){
 function onOrdersChange(fn){ orderListeners.push(fn); }
 function onMenuChange(fn){ menuListeners.push(fn); }
 
+let mqttFallbackTried = false;
 function connectSync(){
-  if(typeof mqtt === 'undefined'){ setTimeout(connectSync, 500); return; }
+  syncPill('off');
+  if(typeof mqtt === 'undefined'){
+    // CDN blocked/slow: try the backup CDN once, keep waiting either way
+    if(!mqttFallbackTried){
+      mqttFallbackTried = true;
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+      document.head.appendChild(s);
+    }
+    setTimeout(connectSync, 500); return;
+  }
   mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
     clientId: 'codecan-' + Math.random().toString(16).slice(2,10),
     clean: true, reconnectPeriod: 2000
   });
   mqttClient.on('connect', ()=>{
+    syncPill('on');
     mqttClient.subscribe(TOPIC_BASE + '/orders', {qos:1});
     mqttClient.subscribe(TOPIC_BASE + '/menu', {qos:1});
-    // publish current local state if broker has nothing retained yet
-    setTimeout(()=>{
-      if(!lastOrdersPayload && loadOrders().length) saveOrders(loadOrders());
-    }, 1500);
+    // flush anything saved before the connection was ready (e.g. a fast order).
+    // Never auto-publish stale localStorage: it would resurrect old/reset orders.
+    Object.keys(pendingPublish).forEach(topic=>{
+      mqttClient.publish(topic, pendingPublish[topic], {retain:true, qos:1});
+      delete pendingPublish[topic];
+    });
   });
+  mqttClient.on('close', ()=>syncPill('off'));
+  mqttClient.on('offline', ()=>syncPill('off'));
   mqttClient.on('message', (topic, msg)=>{
     const payload = msg.toString();
     if(topic.endsWith('/orders') && payload !== lastOrdersPayload){
