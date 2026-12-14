@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard — Spice Route</title>
+<script src="store.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#0d0d0f;color:#fff;padding:18px}
+h1{font-size:24px} h1 span{color:#4fc3f7}
+.sub{color:#aaa;font-size:14px;margin:4px 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:#17171b;border:1px solid #26262c;border-radius:16px;padding:16px}
+.stat .n{font-size:26px;font-weight:800;color:#4fc3f7}
+.stat .l{color:#999;font-size:13px;margin-top:3px}
+h2{font-size:18px;margin:22px 0 12px}
+.feed div{background:#17171b;border:1px solid #26262c;border-radius:14px;padding:13px 15px;margin-bottom:10px;font-size:15px;line-height:1.55}
+.feed b{color:#4fc3f7}.feed .t{color:#888;font-size:13px}
+.top div{display:flex;justify-content:space-between;background:#17171b;border:1px solid #26262c;border-radius:12px;padding:12px 15px;margin-bottom:8px;font-size:15px}
+.empty{color:#777;text-align:center;padding:36px 0}
+.toast{position:fixed;top:16px;left:16px;right:16px;background:#4fc3f7;color:#000;font-weight:800;padding:16px;border-radius:14px;text-align:center;display:none;z-index:9;font-size:16px}
+button{background:#2a2a30;color:#fff;border:0;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;width:100%;margin-top:20px}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<h1>Owner <span>Dashboard</span></h1>
+<div class="sub">Har order ki notification yahan bhi aati hai — chahe owner ghar par ho. Pehle screen par ek dafa tap kar dein taake awaz chal sake.</div>
+<div class="stats">
+<div class="stat"><div class="n" id="sOrders">0</div><div class="l">Aaj ke orders</div></div>
+<div class="stat"><div class="n" id="sRevenue">Rs. 0</div><div class="l">Aaj ki sale</div></div>
+<div class="stat"><div class="n" id="sTables">0</div><div class="l">Tables served</div></div>
+<div class="stat"><div class="n" id="sAvg">Rs. 0</div><div class="l">Average order</div></div>
+</div>
+<h2>📋 Live notifications</h2>
+<div class="feed" id="feed"></div>
+<h2>🌙 Raat ki summary — sab se zyada bikne wale items</h2>
+<div class="top" id="top"></div>
+<button onclick="resetDay()">Naya din shuru karein (data clear)</button>
+<script>
+const LABEL={new:'🔔 Naya order',accepted:'✅ Waiter ne liya',preparing:'🔥 Ban raha hai',ready:'🍽️ Tayyar hai',served:'✔️ Serve ho gaya'};
+let prev = {};
+loadOrders().forEach(o=>prev[o.id]=o.status);
+function render(orders){
+  const served = orders.filter(o=>o.status==='served');
+  const revenue = orders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('sOrders').textContent = orders.length;
+  document.getElementById('sRevenue').textContent = fmt(revenue);
+  document.getElementById('sTables').textContent = new Set(orders.map(o=>o.table)).size;
+  document.getElementById('sAvg').textContent = orders.length? fmt(Math.round(revenue/orders.length)) : 'Rs. 0';
+  document.getElementById('feed').innerHTML = orders.length ? orders.map(o=>`
+    <div><b>Table ${o.table}</b> — ${LABEL[o.status]} · ${fmt(o.total)}
+    <br>${o.items.map(i=>i.qty+' × '+i.name).join(', ')}
+    <br><span class="t">${o.time}${o.name?' · '+o.name:''}</span></div>`).join('')
+    : '<div class="empty">Abhi koi order nahi</div>';
+  const counts={};
+  orders.forEach(o=>o.items.forEach(i=>counts[i.name]=(counts[i.name]||0)+i.qty));
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  document.getElementById('top').innerHTML = top.length
+    ? top.map(([n,q])=>`<div><span>${n}</span><b>${q} sold</b></div>`).join('')
+    : '<div class="empty">Summary raat ko yahan banegi</div>';
+}
+function resetDay(){ saveOrders([]); prev={}; render([]); }
+onOrdersChange(orders=>{
+  const changed = orders.filter(o=>prev[o.id]!==o.status);
+  orders.forEach(o=>prev[o.id]=o.status);
+  if(changed.length){
+    const o=changed[0];
+    beep(1046); setTimeout(()=>beep(1318),180);
+    const t=document.getElementById('toast');
+    t.textContent=LABEL[o.status]+' — Table '+o.table+' · '+fmt(o.total);
+    t.style.display='block'; setTimeout(()=>t.style.display='none',4000);
+    if(navigator.vibrate) navigator.vibrate([150,80,150]);
+  }
+  render(orders);
+});
+render(loadOrders());
+</script></body></html>

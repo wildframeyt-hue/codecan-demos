@@ -38,6 +38,15 @@ input,textarea{width:100%;background:#0d0d0f;border:1px solid #333;color:#fff;bo
 .steps div{flex:1;height:6px;border-radius:3px;background:#2a2a30}
 .steps div.on{background:#f5b942}
 </style></head><body>
+<div id="welcome" style="position:fixed;inset:0;z-index:20;background:radial-gradient(120% 100% at 50% 0%,#2a1a05 0%,#0d0d0f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .6s">
+<div style="font-size:52px">🍽️</div>
+<div style="letter-spacing:4px;color:#f5b942;font-size:13px;font-weight:700;margin-top:14px">WELCOME TO</div>
+<h1 style="font-size:44px;margin-top:8px">Spice <span style="color:#f5b942">Route</span></h1>
+<div id="welcomeTable" style="background:#f5b942;color:#000;font-weight:800;padding:7px 22px;border-radius:24px;margin-top:18px;font-size:17px">Table 5</div>
+<p style="color:#bbb;margin-top:18px;font-size:15px;line-height:1.6">Menu dekhein, order lagayein —<br>khana seedha kitchen tak, bina waiter ka intezar kiye.</p>
+<button onclick="enterMenu()" style="background:#f5b942;border:0;padding:16px 42px;border-radius:16px;font-size:18px;font-weight:800;margin-top:28px;cursor:pointer">Menu Dekhein →</button>
+<div style="color:#666;font-size:12px;margin-top:22px">Powered by CodeCan</div>
+</div>
 <header>
 <h1>Spice <span>Route</span></h1>
 <div class="sub">Scan. Order. Relax — khana seedha kitchen tak.</div>
@@ -62,14 +71,20 @@ input,textarea{width:100%;background:#0d0d0f;border:1px solid #333;color:#fff;bo
 const params = new URLSearchParams(location.search);
 const table = params.get('table') || '5';
 document.getElementById('tableBadge').textContent = 'Table ' + table;
+document.getElementById('welcomeTable').textContent = 'Table ' + table;
+function enterMenu(){
+  const w = document.getElementById('welcome');
+  w.style.opacity = '0'; setTimeout(()=>w.style.display='none', 620);
+}
+let MENU_LIVE = loadMenu();
 let cart = {}, cat = 'All', myOrderId = null;
-const cats = ['All', ...new Set(MENU.map(m=>m.cat))];
+let cats = ['All', ...new Set(MENU_LIVE.map(m=>m.cat))];
 function renderCats(){
   document.getElementById('cats').innerHTML = cats.map(c=>
     `<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('');
 }
 function renderMenu(){
-  document.getElementById('grid').innerHTML = MENU.filter(m=>cat==='All'||m.cat===cat).map(m=>{
+  document.getElementById('grid').innerHTML = MENU_LIVE.filter(m=>m.available!==false&&(cat==='All'||m.cat===cat)).map(m=>{
     const q = cart[m.id]||0;
     const btn = q===0
       ? `<button class="add" onclick="chg(${m.id},1)">+</button>`
@@ -80,7 +95,7 @@ function renderMenu(){
   updateBar();
 }
 function chg(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderMenu(); }
-function cartItems(){ return Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);return{name:m.name,price:m.price,qty:q}}) }
+function cartItems(){ return Object.entries(cart).map(([id,q])=>{const m=MENU_LIVE.find(x=>x.id==id);return{name:m.name,price:m.price,qty:q}}) }
 function cartTotal(){ return cartItems().reduce((s,i)=>s+i.price*i.qty,0) }
 function updateBar(){
   const n = Object.values(cart).reduce((a,b)=>a+b,0);
@@ -127,5 +142,6 @@ onOrdersChange(orders=>{
   const o = orders.find(x=>x.id===myOrderId);
   if(o) showStatus(o);
 });
+onMenuChange(m=>{ MENU_LIVE=m; cats=['All',...new Set(m.map(x=>x.cat))]; renderCats(); renderMenu(); });
 renderCats(); renderMenu();
 </script></body></html>

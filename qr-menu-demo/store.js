@@ -30,3 +30,15 @@ const MENU = [
  {id:10,name:'Kheer',price:280,cat:'Dessert',img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80',desc:'Thandi, pista upar'},
 ];
 const fmt = n => 'Rs. ' + n.toLocaleString('en-PK');
+
+// Editable menu — chef edits sync to customer menu
+const MENU_KEY = 'qrmenu_menu_v1';
+function loadMenu(){
+  try{ const m = JSON.parse(localStorage.getItem(MENU_KEY)); if(m && m.length) return m; }catch(e){}
+  return MENU;
+}
+function saveMenu(m){ localStorage.setItem(MENU_KEY, JSON.stringify(m)); try{ bc.postMessage('menu') }catch(e){} }
+function onMenuChange(fn){
+  window.addEventListener('storage', e=>{ if(e.key===MENU_KEY) fn(loadMenu()) });
+  if(bc) bc.addEventListener('message', e=>{ if(e.data==='menu') fn(loadMenu()) });
+}

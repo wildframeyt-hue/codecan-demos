@@ -26,6 +26,15 @@ button{background:#ff7a45;border:0;padding:12px 20px;border-radius:12px;font-wei
 <h1>Kitchen <span>Display</span></h1>
 <div class="sub">Waiter order accept kare to yahan poori list aa jayegi. Pehle screen par ek dafa tap kar dein taake awaz chal sake.</div>
 <div id="list"></div>
+<h1 style="margin-top:30px">Menu <span>Edit</span></h1>
+<div class="sub">Price badlein, item band/chalu karein, naya item add karein — customer ke menu mein foran badal jayega.</div>
+<div id="menuEdit"></div>
+<div class="order">
+<div class="items" style="font-size:16px">Naya item add karein</div>
+<input id="newName" placeholder="Item ka naam" style="width:100%;background:#0d0d0f;border:1px solid #333;color:#fff;border-radius:10px;padding:12px;margin-bottom:10px;font-size:15px">
+<input id="newPrice" type="number" placeholder="Price (Rs.)" style="width:100%;background:#0d0d0f;border:1px solid #333;color:#fff;border-radius:10px;padding:12px;margin-bottom:12px;font-size:15px">
+<button onclick="addItem()">Item Add Karein +</button>
+</div>
 <script>
 let seen = new Set(loadOrders().filter(o=>o.status!=='new').map(o=>o.id));
 function render(orders){
@@ -58,4 +67,40 @@ onOrdersChange(orders=>{
   render(orders);
 });
 render(loadOrders());
+
+// ---- Menu editor ----
+function renderMenuEdit(){
+  const menu = loadMenu();
+  document.getElementById('menuEdit').innerHTML = menu.map(m=>`
+   <div class="order" style="padding:13px 16px">
+    <div class="head"><span style="font-weight:700;font-size:16px">${m.name}</span>
+    <span class="badge">${m.available===false?'❌ Band hai':'✅ Chalu hai'}</span></div>
+    <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+      <span style="color:#aaa">Rs.</span>
+      <input type="number" value="${m.price}" onchange="editPrice(${m.id},this.value)"
+        style="width:110px;background:#0d0d0f;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;font-size:15px">
+      <button style="background:${m.available===false?'#2e7d32':'#2a2a30'};color:#fff;padding:10px 16px"
+        onclick="toggleItem(${m.id})">${m.available===false?'Chalu karein':'Band karein'}</button>
+    </div>
+   </div>`).join('');
+}
+function editPrice(id,v){
+  const menu = loadMenu(); const m = menu.find(x=>x.id===id);
+  if(m && +v>0){ m.price=+v; saveMenu(menu); }
+}
+function toggleItem(id){
+  const menu = loadMenu(); const m = menu.find(x=>x.id===id);
+  if(m){ m.available = m.available===false ? true : false; saveMenu(menu); renderMenuEdit(); }
+}
+function addItem(){
+  const name = document.getElementById('newName').value.trim();
+  const price = +document.getElementById('newPrice').value;
+  if(!name || !price) return;
+  const menu = loadMenu();
+  menu.push({id:Date.now(),name,price,cat:'Special',available:true,
+    img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',desc:'Chef special'});
+  saveMenu(menu); renderMenuEdit();
+  document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
+}
+renderMenuEdit();
 </script></body></html>
