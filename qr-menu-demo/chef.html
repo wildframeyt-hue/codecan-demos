@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kitchen — Spice Route</title>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="store.js?v=5"></script>
+<script src="store.js?v=6"></script>
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
 body{background:#0d0d0f;color:#fff;padding:18px}
@@ -99,7 +99,7 @@ function addItem(){
   if(!name || !price) return;
   const menu = loadMenu();
   menu.push({id:Date.now(),name,price,cat:'Special',available:true,
-    img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',desc:'Chef special'});
+    img:'img/3.jpg',desc:'Chef special'});
   saveMenu(menu); renderMenuEdit();
   document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
 }
