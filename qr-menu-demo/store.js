@@ -1,12 +1,69 @@
-// Shared order store — syncs across tabs/windows on the same device
+// Shared order store — real-time sync across DIFFERENT phones via MQTT (free public broker)
 const STORE_KEY = 'qrmenu_orders_v1';
+const MENU_KEY = 'qrmenu_menu_v1';
+const TOPIC_BASE = 'codecan/qrmenu/spiceroute-x7k2';
+let orderListeners = [], menuListeners = [];
+let lastOrdersPayload = '', lastMenuPayload = '';
+
 function loadOrders(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||[] }catch(e){ return [] } }
-function saveOrders(o){ localStorage.setItem(STORE_KEY, JSON.stringify(o)); try{ bc.postMessage('update') }catch(e){} }
-const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('qrmenu') : null;
-function onOrdersChange(fn){
-  window.addEventListener('storage', e=>{ if(e.key===STORE_KEY) fn(loadOrders()) });
-  if(bc) bc.onmessage = ()=>fn(loadOrders());
+function loadMenu(){
+  try{ const m = JSON.parse(localStorage.getItem(MENU_KEY)); if(m && m.length) return m; }catch(e){}
+  return MENU;
 }
+let mqttClient = null;
+function mqttPublish(topic, payload){
+  if(mqttClient && mqttClient.connected) mqttClient.publish(topic, payload, {retain:true, qos:1});
+}
+function saveOrders(o){
+  const payload = JSON.stringify(o);
+  lastOrdersPayload = payload;
+  localStorage.setItem(STORE_KEY, payload);
+  mqttPublish(TOPIC_BASE + '/orders', payload);
+}
+function saveMenu(m){
+  const payload = JSON.stringify(m);
+  lastMenuPayload = payload;
+  localStorage.setItem(MENU_KEY, payload);
+  mqttPublish(TOPIC_BASE + '/menu', payload);
+}
+function onOrdersChange(fn){ orderListeners.push(fn); }
+function onMenuChange(fn){ menuListeners.push(fn); }
+
+function connectSync(){
+  if(typeof mqtt === 'undefined'){ setTimeout(connectSync, 500); return; }
+  mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+    clientId: 'codecan-' + Math.random().toString(16).slice(2,10),
+    clean: true, reconnectPeriod: 2000
+  });
+  mqttClient.on('connect', ()=>{
+    mqttClient.subscribe(TOPIC_BASE + '/orders', {qos:1});
+    mqttClient.subscribe(TOPIC_BASE + '/menu', {qos:1});
+    // publish current local state if broker has nothing retained yet
+    setTimeout(()=>{
+      if(!lastOrdersPayload && loadOrders().length) saveOrders(loadOrders());
+    }, 1500);
+  });
+  mqttClient.on('message', (topic, msg)=>{
+    const payload = msg.toString();
+    if(topic.endsWith('/orders') && payload !== lastOrdersPayload){
+      lastOrdersPayload = payload;
+      localStorage.setItem(STORE_KEY, payload);
+      try{ const o = JSON.parse(payload); orderListeners.forEach(fn=>fn(o)); }catch(e){}
+    }
+    if(topic.endsWith('/menu') && payload !== lastMenuPayload){
+      lastMenuPayload = payload;
+      localStorage.setItem(MENU_KEY, payload);
+      try{ const m = JSON.parse(payload); menuListeners.forEach(fn=>fn(m)); }catch(e){}
+    }
+  });
+  // same-device tab sync as backup
+  window.addEventListener('storage', e=>{
+    if(e.key===STORE_KEY) orderListeners.forEach(fn=>fn(loadOrders()));
+    if(e.key===MENU_KEY) menuListeners.forEach(fn=>fn(loadMenu()));
+  });
+}
+connectSync();
+
 function beep(freq=880, dur=0.18){
   try{
     const ctx = new (window.AudioContext||window.webkitAudioContext)();
@@ -30,15 +87,3 @@ const MENU = [
  {id:10,name:'Kheer',price:280,cat:'Dessert',img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80',desc:'Thandi, pista upar'},
 ];
 const fmt = n => 'Rs. ' + n.toLocaleString('en-PK');
-
-// Editable menu — chef edits sync to customer menu
-const MENU_KEY = 'qrmenu_menu_v1';
-function loadMenu(){
-  try{ const m = JSON.parse(localStorage.getItem(MENU_KEY)); if(m && m.length) return m; }catch(e){}
-  return MENU;
-}
-function saveMenu(m){ localStorage.setItem(MENU_KEY, JSON.stringify(m)); try{ bc.postMessage('menu') }catch(e){} }
-function onMenuChange(fn){
-  window.addEventListener('storage', e=>{ if(e.key===MENU_KEY) fn(loadMenu()) });
-  if(bc) bc.addEventListener('message', e=>{ if(e.data==='menu') fn(loadMenu()) });
-}
