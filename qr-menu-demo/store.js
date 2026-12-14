@@ -83,12 +83,12 @@ function connectSync(){
       try{ const m = JSON.parse(payload); menuListeners.forEach(fn=>fn(m)); }catch(e){}
     }
   });
-  // same-device tab sync as backup
-  window.addEventListener('storage', e=>{
-    if(e.key===STORE_KEY) orderListeners.forEach(fn=>fn(loadOrders()));
-    if(e.key===MENU_KEY) menuListeners.forEach(fn=>fn(loadMenu()));
-  });
 }
+// same-device tab sync — registered immediately, independent of MQTT/CDN
+window.addEventListener('storage', e=>{
+  if(e.key===STORE_KEY) orderListeners.forEach(fn=>fn(loadOrders()));
+  if(e.key===MENU_KEY) menuListeners.forEach(fn=>fn(loadMenu()));
+});
 connectSync();
 
 function beep(freq=880, dur=0.18){
