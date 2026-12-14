@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen — Spice Route</title>
+<script src="store.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#0d0d0f;color:#fff;padding:18px}
+h1{font-size:24px} h1 span{color:#ff7a45}
+.sub{color:#aaa;font-size:14px;margin:4px 0 18px}
+.order{background:#17171b;border:1px solid #26262c;border-radius:16px;padding:16px;margin-bottom:14px}
+.order.accepted{border-color:#ff7a45;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 rgba(255,122,69,0)}to{box-shadow:0 0 22px rgba(255,122,69,.45)}}
+.head{display:flex;justify-content:space-between;align-items:center}
+.tbl{background:#ff7a45;color:#000;font-weight:800;padding:4px 14px;border-radius:18px;font-size:16px}
+.time{color:#999;font-size:13px}
+.items{margin:12px 0;font-size:18px;line-height:1.8;font-weight:600}
+.items b{color:#ff7a45}
+.note{color:#f5b942;font-size:15px;margin-bottom:10px}
+button{background:#ff7a45;border:0;padding:12px 20px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer}
+.badge{font-size:14px;color:#aaa}
+.empty{color:#777;text-align:center;padding:50px 0;font-size:16px}
+.toast{position:fixed;top:16px;left:16px;right:16px;background:#ff7a45;color:#000;font-weight:800;padding:16px;border-radius:14px;text-align:center;display:none;z-index:9;font-size:16px}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<h1>Kitchen <span>Display</span></h1>
+<div class="sub">Waiter order accept kare to yahan poori list aa jayegi. Pehle screen par ek dafa tap kar dein taake awaz chal sake.</div>
+<div id="list"></div>
+<script>
+let seen = new Set(loadOrders().filter(o=>o.status!=='new').map(o=>o.id));
+function render(orders){
+  const active = orders.filter(o=>['accepted','preparing','ready'].includes(o.status));
+  document.getElementById('list').innerHTML = active.length ? active.map(o=>`
+   <div class="order ${o.status}">
+    <div class="head"><span class="tbl">Table ${o.table}</span><span class="time">${o.time}</span></div>
+    <div class="items">${o.items.map(i=>`<b>${i.qty} ×</b> ${i.name}`).join('<br>')}</div>
+    ${o.note?`<div class="note">Note: ${o.note}</div>`:''}
+    ${o.status==='accepted'?`<button onclick="setStatus(${o.id},'preparing')">Banana shuru 🔥</button>`:''}
+    ${o.status==='preparing'?`<button onclick="setStatus(${o.id},'ready')">Tayyar hai ✓</button>`:''}
+    ${o.status==='ready'?`<span class="badge">Tayyar — waiter le jayega</span>`:''}
+   </div>`).join('') : '<div class="empty">Kitchen khaali hai — order ka intezar</div>';
+}
+function setStatus(id,s){
+  const orders = loadOrders();
+  const o = orders.find(x=>x.id===id); if(o) o.status=s;
+  saveOrders(orders); render(orders);
+}
+onOrdersChange(orders=>{
+  const fresh = orders.filter(o=>o.status==='accepted' && !seen.has(o.id));
+  orders.filter(o=>o.status!=='new').forEach(o=>seen.add(o.id));
+  if(fresh.length){
+    beep(660); setTimeout(()=>beep(660),220);
+    const t=document.getElementById('toast');
+    t.textContent='🔔 Kitchen order — Table '+fresh[0].table;
+    t.style.display='block'; setTimeout(()=>t.style.display='none',4000);
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);
+  }
+  render(orders);
+});
+render(loadOrders());
+</script></body></html>

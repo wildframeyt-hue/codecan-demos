@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table QR Cards — Spice Route</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#0d0d0f;color:#fff;padding:20px;text-align:center}
+h1{font-size:24px;margin-bottom:6px} h1 span{color:#f5b942}
+p{color:#aaa;font-size:14px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px;margin:auto}
+.card{background:#fff;color:#000;border-radius:18px;padding:20px 14px}
+.card h2{font-size:20px}.card .t{color:#b97e10;font-weight:800;font-size:26px;margin:4px 0}
+.card img{width:170px;height:170px}
+.card small{color:#555;display:block;margin-top:6px;font-size:13px}
+.links{margin-top:26px;line-height:2.2;font-size:16px}
+a{color:#f5b942}
+</style></head><body>
+<h1>Spice <span>Route</span></h1>
+<p>Har table ka apna QR — scan karte hi usi table ka menu khulta hai.</p>
+<div class="cards" id="cards"></div>
+<div class="links">
+<a href="waiter.html">Waiter Panel kholein →</a><br>
+<a href="chef.html">Kitchen Display kholein →</a>
+</div>
+<script>
+const base = location.href.replace(/qr\.html.*$/,'');
+document.getElementById('cards').innerHTML = [1,2,3,4,5,6].map(t=>{
+  const url = base + 'index.html?table=' + t;
+  return `<div class="card"><h2>Spice Route</h2><div class="t">Table ${t}</div>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(url)}">
+  <small>Scan karein · Menu dekhein · Order lagayein</small></div>`;
+}).join('');
+</script></body></html>

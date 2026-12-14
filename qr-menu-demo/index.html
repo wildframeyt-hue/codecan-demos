@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Route — QR Menu</title>
+<script src="store.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#0d0d0f;color:#fff;padding-bottom:110px}
+header{padding:22px 18px 10px;background:linear-gradient(160deg,#1c1206,#0d0d0f)}
+h1{font-size:28px} h1 span{color:#f5b942}
+.sub{color:#aaa;font-size:14px;margin-top:4px}
+.table{display:inline-block;background:#f5b942;color:#000;font-weight:700;padding:5px 14px;border-radius:20px;margin-top:12px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 18px 4px}
+.cats button{background:#1e1e22;color:#fff;border:1px solid #333;padding:8px 16px;border-radius:20px;font-size:14px;white-space:nowrap}
+.cats button.on{background:#f5b942;color:#000;font-weight:700;border-color:#f5b942}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 18px}
+.card{background:#17171b;border-radius:16px;overflow:hidden;border:1px solid #26262c}
+.card img{width:100%;height:110px;object-fit:cover}
+.card .b{padding:10px 12px}
+.card h3{font-size:15px;line-height:1.25}
+.card p{color:#999;font-size:12px;margin:3px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{color:#f5b942;font-weight:700}
+.add{background:#f5b942;border:0;width:34px;height:34px;border-radius:50%;font-size:20px;font-weight:700;cursor:pointer}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:#2a2a30;color:#fff;border:0;width:30px;height:30px;border-radius:50%;font-size:17px;cursor:pointer}
+.bar{position:fixed;left:14px;right:14px;bottom:14px;background:#f5b942;color:#000;border-radius:16px;padding:16px 18px;display:none;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;z-index:5}
+.sheet .in{background:#17171b;width:100%;border-radius:22px 22px 0 0;padding:22px;max-height:85vh;overflow:auto}
+.sheet h2{margin-bottom:14px}
+.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #26262c;font-size:15px}
+.total{font-size:18px;font-weight:800;border:0}
+input,textarea{width:100%;background:#0d0d0f;border:1px solid #333;color:#fff;border-radius:12px;padding:13px;margin-top:12px;font-size:15px}
+.place{width:100%;background:#f5b942;border:0;padding:16px;border-radius:14px;font-size:17px;font-weight:800;margin-top:16px;cursor:pointer}
+.status{margin:16px 18px;background:#17171b;border:1px solid #f5b942;border-radius:16px;padding:16px;display:none}
+.status h3{color:#f5b942;margin-bottom:6px}
+.steps{display:flex;gap:6px;margin-top:12px}
+.steps div{flex:1;height:6px;border-radius:3px;background:#2a2a30}
+.steps div.on{background:#f5b942}
+</style></head><body>
+<header>
+<h1>Spice <span>Route</span></h1>
+<div class="sub">Scan. Order. Relax — khana seedha kitchen tak.</div>
+<div class="table" id="tableBadge">Table —</div>
+</header>
+<div class="status" id="statusBox">
+<h3 id="statusTitle">Order lag gaya!</h3>
+<div id="statusText" style="color:#ccc;font-size:14px"></div>
+<div class="steps"><div id="s1"></div><div id="s2"></div><div id="s3"></div><div id="s4"></div></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="bar" id="bar" onclick="openSheet()"><span id="barTxt"></span><span>Order karein →</span></div>
+<div class="sheet" id="sheet"><div class="in">
+<h2>Aap ka order</h2><div id="lines"></div>
+<input id="custName" placeholder="Aap ka naam (optional)">
+<textarea id="note" rows="2" placeholder="Note — kam mirch, zyada raita... (optional)"></textarea>
+<button class="place" onclick="placeOrder()">Order lagayein</button>
+<button class="place" style="background:#2a2a30;color:#fff" onclick="closeSheet()">Wapas menu par</button>
+</div></div>
+<script>
+const params = new URLSearchParams(location.search);
+const table = params.get('table') || '5';
+document.getElementById('tableBadge').textContent = 'Table ' + table;
+let cart = {}, cat = 'All', myOrderId = null;
+const cats = ['All', ...new Set(MENU.map(m=>m.cat))];
+function renderCats(){
+  document.getElementById('cats').innerHTML = cats.map(c=>
+    `<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('');
+}
+function renderMenu(){
+  document.getElementById('grid').innerHTML = MENU.filter(m=>cat==='All'||m.cat===cat).map(m=>{
+    const q = cart[m.id]||0;
+    const btn = q===0
+      ? `<button class="add" onclick="chg(${m.id},1)">+</button>`
+      : `<div class="qty"><button onclick="chg(${m.id},-1)">−</button><b>${q}</b><button onclick="chg(${m.id},1)">+</button></div>`;
+    return `<div class="card"><img src="${m.img}"><div class="b"><h3>${m.name}</h3><p>${m.desc}</p>
+    <div class="row"><span class="price">${fmt(m.price)}</span>${btn}</div></div></div>`;
+  }).join('');
+  updateBar();
+}
+function chg(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderMenu(); }
+function cartItems(){ return Object.entries(cart).map(([id,q])=>{const m=MENU.find(x=>x.id==id);return{name:m.name,price:m.price,qty:q}}) }
+function cartTotal(){ return cartItems().reduce((s,i)=>s+i.price*i.qty,0) }
+function updateBar(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const bar = document.getElementById('bar');
+  bar.style.display = n? 'flex':'none';
+  document.getElementById('barTxt').textContent = n + ' items · ' + fmt(cartTotal());
+}
+function openSheet(){
+  document.getElementById('lines').innerHTML =
+    cartItems().map(i=>`<div class="line"><span>${i.qty} × ${i.name}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('') +
+    `<div class="line total"><span>Total</span><span>${fmt(cartTotal())}</span></div>`;
+  document.getElementById('sheet').style.display='flex';
+}
+function closeSheet(){ document.getElementById('sheet').style.display='none' }
+function placeOrder(){
+  const orders = loadOrders();
+  const order = {
+    id: Date.now(), table: table,
+    name: document.getElementById('custName').value.trim(),
+    note: document.getElementById('note').value.trim(),
+    items: cartItems(), total: cartTotal(),
+    status: 'new', time: new Date().toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'})
+  };
+  orders.unshift(order); saveOrders(orders);
+  myOrderId = order.id; cart = {}; closeSheet(); renderMenu(); showStatus(order);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const STATUS = {
+  new:['Order lag gaya!','Waiter ko notification chali gayi hai.',1],
+  accepted:['Waiter ne order le liya','Kitchen ko bhej diya gaya hai.',2],
+  preparing:['Khana ban raha hai','Chef ne shuru kar diya hai.',3],
+  ready:['Khana tayyar hai!','Waiter table par la raha hai.',4],
+  served:['Serve ho gaya','Enjoy karein! Bill counter par ya waiter se.',4],
+};
+function showStatus(o){
+  const s = STATUS[o.status]; if(!s) return;
+  document.getElementById('statusBox').style.display='block';
+  document.getElementById('statusTitle').textContent = s[0] + ' · Table ' + o.table;
+  document.getElementById('statusText').textContent = s[1] + ' Total: ' + fmt(o.total);
+  for(let i=1;i<=4;i++) document.getElementById('s'+i).className = i<=s[2]?'on':'';
+}
+onOrdersChange(orders=>{
+  if(!myOrderId) return;
+  const o = orders.find(x=>x.id===myOrderId);
+  if(o) showStatus(o);
+});
+renderCats(); renderMenu();
+</script></body></html>

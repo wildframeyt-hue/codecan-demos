@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiter — Spice Route</title>
+<script src="store.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#0d0d0f;color:#fff;padding:18px}
+h1{font-size:24px} h1 span{color:#f5b942}
+.sub{color:#aaa;font-size:14px;margin:4px 0 18px}
+.order{background:#17171b;border:1px solid #26262c;border-radius:16px;padding:16px;margin-bottom:14px}
+.order.new{border-color:#f5b942;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 rgba(245,185,66,0)}to{box-shadow:0 0 22px rgba(245,185,66,.45)}}
+.head{display:flex;justify-content:space-between;align-items:center}
+.tbl{background:#f5b942;color:#000;font-weight:800;padding:4px 14px;border-radius:18px;font-size:16px}
+.time{color:#999;font-size:13px}
+.items{margin:12px 0;color:#ddd;font-size:15px;line-height:1.7}
+.note{color:#f5b942;font-size:14px;margin-bottom:10px}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.total{font-weight:800;font-size:17px}
+button{background:#f5b942;border:0;padding:12px 20px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer}
+button.grey{background:#2a2a30;color:#fff}
+.badge{font-size:13px;color:#aaa}
+.empty{color:#777;text-align:center;padding:50px 0;font-size:16px}
+.toast{position:fixed;top:16px;left:16px;right:16px;background:#f5b942;color:#000;font-weight:800;padding:16px;border-radius:14px;text-align:center;display:none;z-index:9;font-size:16px}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<h1>Waiter <span>Panel</span></h1>
+<div class="sub">Naya order aate hi notification + awaz aayegi. Pehle screen par ek dafa tap kar dein taake awaz chal sake.</div>
+<div id="list"></div>
+<script>
+let seen = new Set(loadOrders().map(o=>o.id));
+function render(orders){
+  const active = orders.filter(o=>o.status!=='served');
+  document.getElementById('list').innerHTML = active.length ? active.map(o=>`
+   <div class="order ${o.status==='new'?'new':''}">
+    <div class="head"><span class="tbl">Table ${o.table}</span><span class="time">${o.time}${o.name?' · '+o.name:''}</span></div>
+    <div class="items">${o.items.map(i=>`${i.qty} × ${i.name}`).join('<br>')}</div>
+    ${o.note?`<div class="note">Note: ${o.note}</div>`:''}
+    <div class="foot"><span class="total">${fmt(o.total)}</span>${action(o)}</div>
+   </div>`).join('') : '<div class="empty">Abhi koi order nahi — QR scan ka intezar hai</div>';
+}
+function action(o){
+  if(o.status==='new') return `<button onclick="setStatus(${o.id},'accepted')">Order le liya ✓</button>`;
+  if(o.status==='accepted') return `<span class="badge">Kitchen ko bhej diya</span>`;
+  if(o.status==='preparing') return `<span class="badge">Ban raha hai…</span>`;
+  if(o.status==='ready') return `<button onclick="setStatus(${o.id},'served')">Serve kar diya ✓</button>`;
+  return '';
+}
+function setStatus(id,s){
+  const orders = loadOrders();
+  const o = orders.find(x=>x.id===id); if(o) o.status=s;
+  saveOrders(orders); render(orders);
+}
+onOrdersChange(orders=>{
+  const fresh = orders.filter(o=>o.status==='new' && !seen.has(o.id));
+  orders.forEach(o=>seen.add(o.id));
+  if(fresh.length){
+    beep(880); setTimeout(()=>beep(1174),200);
+    const t=document.getElementById('toast');
+    t.textContent='🔔 Naya order — Table '+fresh[0].table+' · '+fmt(fresh[0].total);
+    t.style.display='block'; setTimeout(()=>t.style.display='none',4000);
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);
+  }
+  render(orders);
+});
+render(loadOrders());
+</script></body></html>
