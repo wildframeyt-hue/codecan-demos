@@ -27,7 +27,7 @@ const base = location.href.replace(/qr\.html.*$/,'');
 document.getElementById('cards').innerHTML = [1,2,3,4,5,6].map(t=>{
   const url = base + 'index.html?table=' + t;
   return `<div class="card"><h2>Spice Route</h2><div class="t">Table ${t}</div>
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=340x340&data=${encodeURIComponent(url)}">
+  <img src="qr/table-${t}.png">
   <small>Scan karein · Menu dekhein · Order lagayein</small></div>`;
 }).join('');
 </script></body></html>
