@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Plants Direct Garden Centre</title><style>
+:root{--acc:#2e5e2e;--acc2:#e07840;--bg:#f5f8f0;--dark:#1e2b1e;--r:12px}
+*{box-sizing:border-box;margin:0}body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--dark)}html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--acc2)}
+nav b{font-size:1.2rem;color:var(--acc)}nav .links{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--dark);text-decoration:none;padding:4px 2px}nav a.on{color:var(--acc);border-bottom:3px solid var(--acc2);font-weight:bold}
+.hero{min-height:84vh;display:grid;place-items:center;text-align:left;padding:80px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.03;max-width:920px}.hero p{font-size:1.15rem;max-width:680px;margin:22px 0;line-height:1.65}
+.cta{display:inline-block;background:var(--acc2);color:#fff;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:8px}
+section{padding:72px 6vw}h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--acc);margin-bottom:18px;text-align:left}
+.lead{font-size:1.12rem;line-height:1.75;max-width:760px;margin:0;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:36px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.12)}.card img{width:100%;height:210px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--acc);margin-bottom:8px}.card p{line-height:1.6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--r)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;justify-content:flex-start}.stats b{font-size:2.1rem;color:var(--acc);display:block}.stats span{opacity:.8}
+.banner{min-height:52vh;display:grid;place-items:center;text-align:center;color:#fff;padding:60px 6vw;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.banner h2{color:#fff}form{max-width:560px;margin:30px 0;display:grid;gap:14px}input,textarea{padding:14px;border:1px solid #ccc;border-radius:var(--r);font:inherit;width:100%}
+button{background:var(--acc);color:#fff;border:0;padding:15px;border-radius:999px;font:inherit;font-weight:bold;cursor:pointer}
+footer{padding:36px 6vw;background:var(--dark);color:#fff;text-align:center;line-height:1.7}footer a{color:var(--acc2)}
+.rv{opacity:0;transform:translateY(28px);transition:all .8s ease}.rv.in{opacity:1;transform:none}
+</style></head><body>
+<nav><b>Plants Direct Garden Centre</b><div class="links"><a class="" href="index.html">Home</a><a class="" href="services.html">Shop</a><a class="" href="about.html">About</a><a class="on" href="contact.html">Contact</a></div></nav>
+<header class="hero" style="min-height:50vh"><div><h1>Contact Plants Direct Garden Centre</h1><p>Aldenham / Watford, Hertfordshire</p></div></header>
+<section><h2 class="rv">Get in touch</h2><p class="lead rv">Email Steve and the team with any plant or stock questions.<br><br>Email: <a href="mailto:srsgroup@tiscali.co.uk">srsgroup@tiscali.co.uk</a><br>Location: Aldenham / Watford, Hertfordshire</p>
+<form action="mailto:srsgroup@tiscali.co.uk" method="post" enctype="text/plain"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="5" placeholder="Your message" required></textarea><button type="submit">Send Message</button></form></section>
+<footer><b>Plants Direct Garden Centre</b><br>Aldenham / Watford, Hertfordshire<br><a href="mailto:srsgroup@tiscali.co.uk">srsgroup@tiscali.co.uk</a><br><small>Concept demo website</small></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>

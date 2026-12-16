@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Star Cat Books</title><style>
+:root{--acc:#1d2b53;--acc2:#e0a458;--bg:#f6f1e7;--dark:#1a1a2e;--r:6px}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:var(--bg);color:var(--dark)}html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--acc2)}
+nav b{font-size:1.2rem;color:var(--acc)}nav .links{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--dark);text-decoration:none;padding:4px 2px}nav a.on{color:var(--acc);border-bottom:3px solid var(--acc2);font-weight:bold}
+.hero{min-height:84vh;display:grid;place-items:center;text-align:left;padding:80px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.03;max-width:920px}.hero p{font-size:1.15rem;max-width:680px;margin:22px 0;line-height:1.65}
+.cta{display:inline-block;background:var(--acc2);color:#fff;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:8px}
+section{padding:72px 6vw}h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--acc);margin-bottom:18px;text-align:left}
+.lead{font-size:1.12rem;line-height:1.75;max-width:760px;margin:0;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:36px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.12)}.card img{width:100%;height:210px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--acc);margin-bottom:8px}.card p{line-height:1.6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--r)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;justify-content:flex-start}.stats b{font-size:2.1rem;color:var(--acc);display:block}.stats span{opacity:.8}
+.banner{min-height:52vh;display:grid;place-items:center;text-align:center;color:#fff;padding:60px 6vw;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.banner h2{color:#fff}form{max-width:560px;margin:30px 0;display:grid;gap:14px}input,textarea{padding:14px;border:1px solid #ccc;border-radius:var(--r);font:inherit;width:100%}
+button{background:var(--acc);color:#fff;border:0;padding:15px;border-radius:999px;font:inherit;font-weight:bold;cursor:pointer}
+footer{padding:36px 6vw;background:var(--dark);color:#fff;text-align:center;line-height:1.7}footer a{color:var(--acc2)}
+.rv{opacity:0;transform:translateY(28px);transition:all .8s ease}.rv.in{opacity:1;transform:none}
+</style></head><body>
+<nav><b>Star Cat Books</b><div class="links"><a class="" href="index.html">Home</a><a class="" href="services.html">Browse</a><a class="" href="about.html">About</a><a class="on" href="contact.html">Contact</a></div></nav>
+<header class="hero" style="min-height:50vh"><div><h1>Contact Star Cat Books</h1><p>Bradford, Vermont</p></div></header>
+<section><h2 class="rv">Get in touch</h2><p class="lead rv">Ordering is by email or phone — tell us what you&#x27;re hunting for.<br><br>Email: <a href="mailto:starcatbooks@starcatbooks.com">starcatbooks@starcatbooks.com</a><br>Location: Bradford, Vermont</p>
+<form action="mailto:starcatbooks@starcatbooks.com" method="post" enctype="text/plain"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="5" placeholder="Your message" required></textarea><button type="submit">Send Message</button></form></section>
+<footer><b>Star Cat Books</b><br>Bradford, Vermont<br><a href="mailto:starcatbooks@starcatbooks.com">starcatbooks@starcatbooks.com</a><br><small>Concept demo website</small></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>

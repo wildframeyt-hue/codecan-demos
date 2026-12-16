@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Turning Pointe Dance Arts</title><style>
+:root{--acc:#5b2a6e;--acc2:#e8b4d8;--bg:#faf5fb;--dark:#2a1533;--r:22px}
+*{box-sizing:border-box;margin:0}body{font-family:'Trebuchet MS',Arial,sans-serif;background:var(--bg);color:var(--dark)}html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--acc2)}
+nav b{font-size:1.2rem;color:var(--acc)}nav .links{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--dark);text-decoration:none;padding:4px 2px}nav a.on{color:var(--acc);border-bottom:3px solid var(--acc2);font-weight:bold}
+.hero{min-height:84vh;display:grid;place-items:center;text-align:center;padding:80px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1524863479829-916d8e77f114?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.03;max-width:920px}.hero p{font-size:1.15rem;max-width:680px;margin:22px auto;line-height:1.65}
+.cta{display:inline-block;background:var(--acc2);color:#fff;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:8px}
+section{padding:72px 6vw}h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--acc);margin-bottom:18px;text-align:center}
+.lead{font-size:1.12rem;line-height:1.75;max-width:760px;margin:0 auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:36px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.12)}.card img{width:100%;height:210px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--acc);margin-bottom:8px}.card p{line-height:1.6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--r)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;justify-content:center}.stats b{font-size:2.1rem;color:var(--acc);display:block}.stats span{opacity:.8}
+.banner{min-height:52vh;display:grid;place-items:center;text-align:center;color:#fff;padding:60px 6vw;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1600&q=80') center/cover fixed}
+.banner h2{color:#fff}form{max-width:560px;margin:30px auto;display:grid;gap:14px}input,textarea{padding:14px;border:1px solid #ccc;border-radius:var(--r);font:inherit;width:100%}
+button{background:var(--acc);color:#fff;border:0;padding:15px;border-radius:999px;font:inherit;font-weight:bold;cursor:pointer}
+footer{padding:36px 6vw;background:var(--dark);color:#fff;text-align:center;line-height:1.7}footer a{color:var(--acc2)}
+.rv{opacity:0;transform:translateY(28px);transition:all .8s ease}.rv.in{opacity:1;transform:none}
+</style></head><body>
+<nav><b>Turning Pointe Dance Arts</b><div class="links"><a class="" href="index.html">Home</a><a class="" href="services.html">Classes</a><a class="on" href="about.html">About</a><a class="" href="contact.html">Contact</a></div></nav>
+<header class="hero" style="min-height:55vh"><div><h1>About Turning Pointe Dance Arts</h1><p>Dance for ages 4+ in Blair, Nebraska</p></div></header>
+<section><div class="split"><img class="rv" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1600&q=80" alt="Turning Pointe Dance Arts"><div><h2 class="rv">Our story</h2><p class="lead rv" style="margin-bottom:16px">Turning Pointe Dance Arts, owned by Cammie Barney, teaches students aged 4 and up inside One Blair Place at 1526 Washington Street, Blair.</p><p class="lead rv" style="margin-bottom:16px">From a first Ballet/Tap Combo class to competitive teams and adult fitness, there&#x27;s a class for every age and ambition.</p><div class="stats rv"><div><b>4+</b><span>Student ages</span></div><div><b>6</b><span>Dance styles</span></div><div><b>1526</b><span>Washington St, Blair</span></div></div></div></div></section>
+<footer><b>Turning Pointe Dance Arts</b><br>One Blair Place, 1526 Washington St, Blair, NE<br><a href="mailto:turningpointeblair@gmail.com">turningpointeblair@gmail.com</a><br><small>Concept demo website</small></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>
