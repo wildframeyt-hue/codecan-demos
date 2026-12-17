@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Visa Consultants — Visit & Education Visas | Lahore</title>
+<meta name="description" content="Dream Visa Consultants, Lahore. Visit and education visas with a focus on Italy and Spain. Book a free assessment on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07142e; --navy2:#0b1f45; --navy3:#10295c;
+  --gold:#c9a24b; --gold2:#e8c97a; --cream:#f7f1e3; --paper:#fbf8f1;
+  --ink:#16213a; --muted:#5b657d; --line:rgba(201,162,75,.35);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.12}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:800;font-size:.95rem;transition:.3s;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 14px 34px rgba(201,162,75,.35)}
+.btn-gold:hover{transform:translateY(-3px)}
+.btn-ghost{border-color:rgba(247,241,227,.55);color:var(--cream);background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-navy:hover{background:var(--navy3)}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:.35s}
+header.scrolled{background:rgba(7,20,46,.92);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 0;gap:1rem}
+.logo{display:flex;align-items:center;gap:.8rem;color:var(--cream)}
+.logo-mark{width:46px;height:46px;flex:0 0 46px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:900;color:var(--gold2);font-size:1.05rem;background:rgba(201,162,75,.08)}
+.logo b{font-family:'Playfair Display',serif;font-size:1.12rem;letter-spacing:.02em;display:block;line-height:1.1}
+.logo span{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{color:rgba(247,241,227,.88);font-weight:700;font-size:.92rem;position:relative;padding:.3rem 0;cursor:pointer}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.35s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--gold2)}
+.nav-cta{padding:.7rem 1.35rem;font-size:.88rem}
+/* Hamburger */
+.burger{display:none;width:48px;height:48px;border:1px solid rgba(232,201,122,.6);border-radius:14px;background:rgba(7,20,46,.45);cursor:pointer;position:relative;z-index:120;flex:0 0 48px}
+.burger i{position:absolute;left:13px;width:22px;height:2px;background:var(--gold2);border-radius:2px;transition:.4s cubic-bezier(.68,-.4,.27,1.4)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:30px}
+.burger.open i:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0;transform:translateX(-12px)}
+.burger.open i:nth-child(3){top:23px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:110;background:radial-gradient(900px 600px at 85% -10%,#1b3a7d 0%,var(--navy) 55%);display:flex;flex-direction:column;justify-content:center;padding:6rem 9% 3rem;clip-path:circle(0% at calc(100% - 44px) 44px);transition:clip-path .65s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mobile-menu.open{clip-path:circle(150% at calc(100% - 44px) 44px);visibility:visible}
+.mobile-menu a.mlink{font-family:'Playfair Display',serif;font-size:clamp(2rem,9vw,2.8rem);font-weight:700;color:var(--cream);padding:.55rem 0;border-bottom:1px solid rgba(201,162,75,.22);display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateY(26px)}
+.mobile-menu a.mlink small{font-family:'Manrope';font-size:.72rem;letter-spacing:.3em;color:var(--gold)}
+.mobile-menu.open a.mlink{animation:staggerIn .55s forwards}
+.mobile-menu.open a.mlink:nth-child(2){animation-delay:.14s}
+.mobile-menu.open a.mlink:nth-child(3){animation-delay:.24s}
+.mobile-menu.open a.mlink:nth-child(4){animation-delay:.34s}
+.mobile-menu.open a.mlink:nth-child(5){animation-delay:.44s}
+@keyframes staggerIn{to{opacity:1;transform:none}}
+.mobile-menu .mm-foot{margin-top:2rem;opacity:0}
+.mobile-menu.open .mm-foot{animation:staggerIn .55s .55s forwards}
+.mm-foot p{color:rgba(247,241,227,.7);font-size:.9rem;margin-bottom:1rem}
+
+/* ---------- Pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .6s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:-6% 0;background:radial-gradient(900px 520px at 82% 18%,rgba(201,162,75,.38),transparent 60%),radial-gradient(700px 500px at 8% 85%,rgba(27,58,125,.9),transparent 65%),linear-gradient(150deg,#132c63,#07142e 70%);background-image:url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1800&auto=format&fit=crop'),radial-gradient(900px 520px at 82% 18%,rgba(201,162,75,.38),transparent 60%),linear-gradient(150deg,#132c63,#07142e 70%);background-position:center,center,center;background-size:cover,cover,cover;animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,46,.72) 0%,rgba(7,20,46,.25) 38%,rgba(7,20,46,.55) 68%,var(--navy) 100%)}
+.hero-inner{position:relative;z-index:2;padding:9.5rem 0 4.5rem;width:min(1180px,92%);margin:0 auto}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.4rem);font-weight:900;max-width:13ch;margin:1rem 0 1.2rem}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p.lead{max-width:56ch;font-size:clamp(1rem,2vw,1.18rem);color:rgba(247,241,227,.9)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.1rem}
+.hero-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:3.2rem;background-color:rgba(7,20,46,.55);backdrop-filter:blur(10px)}
+.hero-strip div{padding:1.25rem 1.4rem;background:rgba(7,20,46,.45)}
+.hero-strip b{font-family:'Playfair Display',serif;color:var(--gold2);font-size:1.15rem;display:block}
+.hero-strip span{font-size:.86rem;color:rgba(247,241,227,.78)}
+
+/* ---------- Sections ---------- */
+section{padding:5.5rem 0}
+.sec-head{max-width:720px;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:.7rem 0 .9rem;color:var(--navy)}
+.sec-head p{color:var(--muted)}
+.dark{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#132c63 100%);color:var(--cream)}
+.dark .sec-head h2{color:var(--cream)}
+.dark .sec-head p{color:rgba(247,241,227,.75)}
+
+/* Country cards */
+.countries{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.country{background:linear-gradient(160deg,#132c63,#07142e);position:relative;border-radius:26px;overflow:hidden;min-height:480px;display:flex;align-items:flex-end;color:#fff;cursor:pointer;isolation:isolate}
+.country img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.country:hover img{transform:scale(1.09)}
+.country::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(7,20,46,.88) 88%);z-index:-1}
+.country .c-body{padding:2.2rem}
+.country h3{font-size:2.5rem;margin:.4rem 0 .6rem}
+.country p{color:rgba(255,255,255,.88);max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.tags span{border:1px solid rgba(232,201,122,.65);color:var(--gold2);padding:.32rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc{background:#fff;border:1px solid #eadfc6;border-radius:var(--radius);padding:2.1rem;transition:.35s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:.45s}
+.svc:hover{transform:translateY(-7px);box-shadow:0 26px 50px rgba(7,20,46,.13)}
+.svc:hover::before{transform:scaleX(1)}
+.svc .num{font-family:'Playfair Display',serif;font-size:2.6rem;color:#e6d3a3;font-weight:900;line-height:1}
+.svc h3{font-size:1.45rem;color:var(--navy);margin:.8rem 0 .6rem}
+.svc p{color:var(--muted);font-size:.96rem}
+.svc ul{list-style:none;margin-top:1rem}
+.svc li{padding:.38rem 0 .38rem 1.5rem;position:relative;font-size:.93rem;font-weight:600;color:#33405e}
+.svc li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:.62rem;top:.62rem}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:step}
+.step{border:1px solid rgba(201,162,75,.35);border-radius:var(--radius);padding:1.9rem 1.6rem;background:rgba(255,255,255,.04)}
+.step .n{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:900;color:var(--gold2);font-size:1.2rem;margin-bottom:1.1rem}
+.step h3{font-size:1.25rem;margin-bottom:.5rem}
+.step p{color:rgba(247,241,227,.75);font-size:.93rem}
+
+/* Split / about */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.split .photo{position:relative}
+.split .photo img.main{background:linear-gradient(160deg,#d9c48f,#132c63);border-radius:28px;height:560px;width:100%;object-fit:cover}
+.split .photo img.small{position:absolute;right:-18px;bottom:-34px;width:46%;height:250px;object-fit:cover;border-radius:20px;border:6px solid var(--paper);box-shadow:0 24px 50px rgba(7,20,46,.25)}
+.badge{position:absolute;left:-14px;top:26px;background:var(--navy);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.badge b{color:var(--gold2);font-family:'Playfair Display',serif;font-size:1.15rem;display:block;line-height:1.2}
+.badge span{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,241,227,.75)}
+.checks{list-style:none;margin:1.4rem 0 2rem;display:grid;gap:.85rem}
+.checks li{display:flex;gap:.8rem;font-weight:600;color:#2b3854}
+.checks li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+
+/* Page hero (inner pages) */
+.page-hero{position:relative;padding:10.5rem 0 4.5rem;color:var(--cream);background:var(--navy);overflow:hidden}
+.page-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,46,.65),rgba(7,20,46,.92))}
+.page-hero .wrap{position:relative;z-index:2}
+.page-hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;margin:.8rem 0 1rem}
+.page-hero h1 em{color:var(--gold2);font-style:italic}
+.page-hero p{max-width:60ch;color:rgba(247,241,227,.88)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:start}
+.contact-card{background:#fff;border:1px solid #eadfc6;border-radius:26px;padding:2.3rem}
+.contact-card h3{font-size:1.6rem;color:var(--navy);margin-bottom:.6rem}
+.contact-card p{color:var(--muted);margin-bottom:1.4rem}
+.c-row{display:flex;gap:1rem;padding:1rem 0;border-top:1px solid #f0e6cf;align-items:center}
+.c-row .ic{flex:0 0 46px;height:46px;border-radius:14px;background:#f6ecd4;display:grid;place-items:center;font-size:1.2rem}
+.c-row b{display:block;color:var(--navy)}
+.c-row span{color:var(--muted);font-size:.92rem;word-break:break-word}
+form{display:grid;gap:1rem}
+label{font-weight:800;font-size:.85rem;color:var(--navy);display:grid;gap:.4rem}
+input,select,textarea{font:inherit;font-weight:500;padding:.9rem 1.05rem;border:1.5px solid #e2d5b8;border-radius:14px;background:#fffdf7;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.form-note{font-size:.85rem;color:var(--muted)}
+
+/* CTA band */
+.cta-band{position:relative;border-radius:30px;overflow:hidden;padding:3.6rem;color:var(--cream);background:var(--navy)}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,46,.94) 30%,rgba(7,20,46,.45))}
+.cta-band .inner{position:relative;z-index:2;max-width:620px}
+.cta-band h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:.7rem 0 1rem}
+.cta-band p{color:rgba(247,241,227,.85);margin-bottom:1.8rem}
+
+footer{background:#050f24;color:rgba(247,241,227,.78);padding:3.6rem 0 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(201,162,75,.22)}
+footer h4{color:var(--cream);font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1rem}
+footer li{list-style:none;padding:.32rem 0}
+footer a:hover{color:var(--gold2)}
+.foot-base{padding-top:1.6rem;font-size:.86rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;background:#22c15e;color:#fff;font-weight:800;padding:.9rem 1.4rem;border-radius:999px;box-shadow:0 16px 38px rgba(34,193,94,.45);display:flex;gap:.5rem;align-items:center;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:block}
+  .countries,.services,.split,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero-strip{grid-template-columns:1fr}
+  .country{min-height:400px}
+  .split .photo img.main{background:linear-gradient(160deg,#d9c48f,#132c63);height:420px}
+  .split .photo img.small{right:8px;bottom:-24px}
+  .badge{left:10px}
+  .foot{grid-template-columns:1fr}
+  section{padding:4rem 0}
+  .cta-band{padding:2.4rem 1.6rem}
+  .hero-inner{padding-top:8rem}
+  .wa-float{right:14px;bottom:14px;padding:.8rem 1.15rem;font-size:.92rem}
+}
+@media(max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .logo b{font-size:1rem}
+  .btn{width:100%;justify-content:center}
+  .hero-ctas .btn{width:100%}
+  .contact-card{padding:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#" data-nav="home">
+      <span class="logo-mark">D</span>
+      <span><b>Dream Visa Consultants</b><span>Lahore · Italy · Spain</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a data-nav="home" class="active">Home</a></li>
+      <li><a data-nav="services">Services &amp; Countries</a></li>
+      <li><a data-nav="about">About</a></li>
+      <li><a data-nav="contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-gold nav-cta" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">Free Assessment</a>
+    <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a class="mlink" data-nav="home">Home <small>01</small></a>
+  <a class="mlink" data-nav="services">Services <small>02</small></a>
+  <a class="mlink" data-nav="about">About <small>03</small></a>
+  <a class="mlink" data-nav="contact">Contact <small>04</small></a>
+  <div class="mm-foot">
+    <p>Visit &amp; education visas — Italy &amp; Spain focus, from Lahore.</p>
+    <a class="btn btn-gold" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">💬 WhatsApp par free assessment</a>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal in">Dream Visa Consultants · Lahore</p>
+      <h1>Your dream, <em>stamped</em> and approved.</h1>
+      <p class="lead">Visit and education visas for Italy, Spain and beyond — honest guidance, a properly prepared file, and a clear plan from your first assessment to your flight.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">Book Free Assessment →</a>
+        <a class="btn btn-ghost" data-nav="services">Explore Countries</a>
+      </div>
+      <div class="hero-strip">
+        <div><b>Italy &amp; Spain</b><span>Our focused destinations for visit &amp; study routes</span></div>
+        <div><b>Visit + Education</b><span>Tourist, family visit and student visa guidance</span></div>
+        <div><b>Free First Step</b><span>Profile assessment on WhatsApp — no obligation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Where do you want to go?</p>
+        <h2>Two countries. One clear route.</h2>
+        <p>We focus deeply instead of promising everything. Italy and Spain are where our guidance, documentation support and interview preparation are strongest.</p>
+      </div>
+      <div class="countries">
+        <article class="country reveal" data-nav="services">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1400&auto=format&fit=crop" alt="Venice, Italy">
+          <div class="c-body">
+            <p class="eyebrow">Destination 01</p>
+            <h3>Italy</h3>
+            <p>Rome, Venice, Milan — visit the places you have only seen in pictures, or study at an Italian university with a file prepared the right way.</p>
+            <div class="tags"><span>Visit Visa</span><span>Student Visa</span><span>Family Visit</span></div>
+          </div>
+        </article>
+        <article class="country reveal d1" data-nav="services">
+          <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?q=80&w=1400&auto=format&fit=crop" alt="Barcelona, Spain">
+          <div class="c-body">
+            <p class="eyebrow">Destination 02</p>
+            <h3>Spain</h3>
+            <p>Barcelona, Madrid, Valencia — sunshine, culture and respected universities. We help you choose the route that fits your profile and budget.</p>
+            <div class="tags"><span>Visit Visa</span><span>Student Visa</span><span>Family Visit</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>From first message to boarding pass</h2>
+        <p>No confusion, no false promises. Four honest steps — and you always know where your case stands.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h3>Free Assessment</h3><p>Message us on WhatsApp. We review your profile, travel history and goal — and tell you honestly if your case is strong.</p></div>
+        <div class="step reveal d1"><div class="n">2</div><h3>Document Plan</h3><p>You get a clear checklist for your exact visa type, so nothing is missing and nothing is guessed.</p></div>
+        <div class="step reveal d2"><div class="n">3</div><h3>File Preparation</h3><p>Forms, cover letter, itinerary and supporting documents — prepared carefully and checked before submission.</p></div>
+        <div class="step reveal d3"><div class="n">4</div><h3>Interview &amp; Beyond</h3><p>We prepare you for possible questions and guide you until your passport is back in your hands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="photo reveal">
+        <img class="main" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" alt="Students studying together">
+        <img class="small" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop" alt="Traveller with passport and map">
+        <div class="badge"><b>@dreamvisa.consultants</b><span>Follow us on Instagram</span></div>
+      </div>
+      <div class="reveal d1">
+        <p class="eyebrow">Why Dream Visa Consultants</p>
+        <h2 class="serif" style="font-size:clamp(2rem,4.4vw,3rem);color:var(--navy);margin:.7rem 0 1rem">Guidance you can verify, before you pay anything.</h2>
+        <p style="color:var(--muted)">Students and parents trust us because we start with an honest assessment — not a sales pitch. If your profile needs work first, we will tell you exactly what to fix.</p>
+        <ul class="checks">
+          <li>Honest profile assessment before any commitment</li>
+          <li>Complete document checklist for your visa type</li>
+          <li>Cover letter &amp; application prepared with care</li>
+          <li>Updates on WhatsApp at every step of your case</li>
+        </ul>
+        <a class="btn btn-navy" data-nav="about">More About Us →</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1600&auto=format&fit=crop" alt="Madrid, Spain">
+        <div class="inner">
+          <p class="eyebrow">Start today</p>
+          <h2>Not sure if you qualify? Ask us — free.</h2>
+          <p>Send your profile on WhatsApp and get an honest answer about your chances for Italy or Spain, visit or study.</p>
+          <a class="btn btn-gold" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= SERVICES ================= -->
+<main class="page" id="page-services">
+  <div class="page-hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1800&auto=format&fit=crop" alt="University building">
+    <div class="wrap">
+      <p class="eyebrow">Services &amp; Countries</p>
+      <h1>Visit. Study. <em>Arrive prepared.</em></h1>
+      <p>Two visa routes, two focus countries — and guidance that stays with you from assessment to submission.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal in">
+        <p class="eyebrow">What we do</p>
+        <h2>Our services</h2>
+        <p>Every case starts with a free assessment, so you know where you stand before spending anything.</p>
+      </div>
+      <div class="services">
+        <article class="svc reveal in">
+          <div class="num">01</div><h3>Visit Visas</h3>
+          <p>Tourist and family-visit visas for Italy and Spain, with an itinerary and file that make sense to the visa officer.</p>
+          <ul><li>Profile &amp; travel-history review</li><li>Document checklist</li><li>Cover letter &amp; itinerary support</li><li>Application form filling</li></ul>
+        </article>
+        <article class="svc reveal in d1">
+          <div class="num">02</div><h3>Education Visas</h3>
+          <p>Study routes for students who want a real plan — course direction, documents and a student file prepared properly.</p>
+          <ul><li>Course &amp; country guidance</li><li>Admission document support</li><li>Financial document planning</li><li>Interview preparation</li></ul>
+        </article>
+        <article class="svc reveal in d2">
+          <div class="num">03</div><h3>Free Assessment</h3>
+          <p>Not sure which route fits you? Send your profile on WhatsApp and get an honest, no-obligation answer first.</p>
+          <ul><li>Honest chances, explained clearly</li><li>What to fix if profile is weak</li><li>Next steps in simple words</li><li>No pressure to proceed</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Focus countries</p>
+        <h2>Italy &amp; Spain, in depth</h2>
+        <p>Focused knowledge beats generic promises. Ask us anything about these two routes on WhatsApp.</p>
+      </div>
+      <div class="countries">
+        <article class="country reveal">
+          <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1400&auto=format&fit=crop" alt="Colosseum, Rome, Italy">
+          <div class="c-body"><p class="eyebrow">Italy</p><h3>Rome to Milan</h3>
+          <p>History, art and universities with centuries of reputation. Visit for the experience — or study and build your future there.</p>
+          <div class="tags"><span>Visit</span><span>Study</span><span>Family Visit</span></div></div>
+        </article>
+        <article class="country reveal d1">
+          <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?q=80&w=1400&auto=format&fit=crop" alt="Sagrada Familia, Barcelona, Spain">
+          <div class="c-body"><p class="eyebrow">Spain</p><h3>Barcelona to Madrid</h3>
+          <p>Warm weather, vibrant cities and growing student demand. A route many Pakistani students and families now choose first.</p>
+          <div class="tags"><span>Visit</span><span>Study</span><span>Family Visit</span></div></div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:3rem" class="reveal">
+        <a class="btn btn-gold" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20Italy%2FSpain%20visa%20ke%20baray%20mein%20maloomat%20chahiye." target="_blank" rel="noopener">Ask About Your Route →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main class="page" id="page-about">
+  <div class="page-hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1800&auto=format&fit=crop" alt="Traveller planning a journey">
+    <div class="wrap">
+      <p class="eyebrow">About Us</p>
+      <h1>A Lahore team with a <em>European focus.</em></h1>
+      <p>Dream Visa Consultants helps students and families from Pakistan plan visit and education visas — honestly, and step by step.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap split">
+      <div class="reveal in">
+        <p class="eyebrow">Our approach</p>
+        <h2 class="serif" style="font-size:clamp(2rem,4.4vw,3rem);color:var(--navy);margin:.7rem 0 1rem">Honest first. Paperwork second. Promises never.</h2>
+        <p style="color:var(--muted)">A visa is never guaranteed by any consultant — the decision always belongs to the embassy. What we control is the quality of your preparation: the right route, complete documents, and a file that tells your story clearly.</p>
+        <ul class="checks">
+          <li>We assess your profile before taking your case</li>
+          <li>We explain every document and why it matters</li>
+          <li>We stay reachable on WhatsApp throughout</li>
+          <li>We focus on Italy &amp; Spain instead of everything</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">Talk to Our Team</a>
+      </div>
+      <div class="photo reveal in d1">
+        <img class="main" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" alt="Students working together">
+        <div class="badge"><b>Lahore, Pakistan</b><span>Visit &amp; Education Visas</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What you can expect</p>
+        <h2>Clear answers, at every step</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">✓</div><h3>Honest Assessment</h3><p>If your case is weak today, we say so — and tell you what would make it stronger.</p></div>
+        <div class="step reveal d1"><div class="n">✓</div><h3>Complete Checklist</h3><p>Exactly which documents you need for your visa type. Nothing vague, nothing missed.</p></div>
+        <div class="step reveal d2"><div class="n">✓</div><h3>Careful File</h3><p>Forms, cover letter and supporting papers checked before anything is submitted.</p></div>
+        <div class="step reveal d3"><div class="n">✓</div><h3>Real Updates</h3><p>You hear from us on WhatsApp as your case moves — you never have to chase.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTACT ================= -->
+<main class="page" id="page-contact">
+  <div class="page-hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1800&auto=format&fit=crop" alt="Venice, Italy">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Book your <em>free assessment.</em></h1>
+      <p>Message us on WhatsApp or send the form — it opens WhatsApp with your details ready to send.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap contact-grid">
+      <div class="contact-card reveal in">
+        <h3>Dream Visa Consultants</h3>
+        <p>Visit &amp; education visas for Italy and Spain, guided from Lahore.</p>
+        <div class="c-row"><span class="ic">💬</span><div><b>WhatsApp</b><span><a href="https://wa.me/923452349199" target="_blank" rel="noopener">0345 2349199</a> — fastest reply</span></div></div>
+        <div class="c-row"><span class="ic">📷</span><div><b>Instagram</b><span>@dreamvisa.consultants — updates, routes &amp; guidance</span></div></div>
+        <div class="c-row"><span class="ic">📍</span><div><b>Location</b><span>Lahore, Pakistan</span></div></div>
+        <div class="c-row"><span class="ic">✈️</span><div><b>Focus</b><span>Italy &amp; Spain — visit and education visas</span></div></div>
+        <a class="btn btn-gold" style="margin-top:1.6rem" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">Chat on WhatsApp Now</a>
+      </div>
+      <div class="contact-card reveal in d1">
+        <h3>Free Assessment Form</h3>
+        <p>Fill this in and we will continue the conversation on WhatsApp.</p>
+        <form id="assessForm">
+          <label>Your name<input required name="name" placeholder="e.g. Ahmed Khan"></label>
+          <label>I am interested in
+            <select name="route">
+              <option>Italy — Visit Visa</option>
+              <option>Italy — Education Visa</option>
+              <option>Spain — Visit Visa</option>
+              <option>Spain — Education Visa</option>
+              <option>Not sure — need guidance</option>
+            </select>
+          </label>
+          <label>Your message<textarea name="msg" rows="4" placeholder="Your education, job, travel history — anything that helps us assess your profile."></textarea></label>
+          <button class="btn btn-navy" type="submit">Send via WhatsApp →</button>
+          <p class="form-note">No spam, no obligation. Your details go only to our WhatsApp.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" data-nav="home" style="cursor:pointer"><span class="logo-mark">D</span><span><b>Dream Visa Consultants</b><span>Lahore · Italy · Spain</span></span></a>
+        <p style="margin-top:1.1rem;max-width:38ch">Visit and education visa guidance with an honest assessment first — from Lahore to Italy and Spain.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a data-nav="home" style="cursor:pointer">Home</a></li>
+          <li><a data-nav="services" style="cursor:pointer">Services &amp; Countries</a></li>
+          <li><a data-nav="about" style="cursor:pointer">About</a></li>
+          <li><a data-nav="contact" style="cursor:pointer">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="https://wa.me/923452349199" target="_blank" rel="noopener">WhatsApp: 0345 2349199</a></li>
+          <li>Instagram: @dreamvisa.consultants</li>
+          <li>Lahore, Pakistan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Dream Visa Consultants. All rights reserved.</span>
+      <span>Visa decisions rest solely with the respective embassy.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923452349199?text=Assalamualaikum!%20Mujhe%20free%20visa%20assessment%20chahiye." target="_blank" rel="noopener">💬 Free Assessment</a>
+
+<script>
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
+header.classList.add('scrolled');
+
+const burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+function closeMenu(){burger.classList.remove('open');menu.classList.remove('open');document.body.style.overflow='';}
+burger.addEventListener('click',()=>{
+  const open=menu.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+});
+
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
+  closeMenu();
+  window.scrollTo({top:0,behavior:'instant'});
+  observeReveals();
+}
+document.querySelectorAll('[data-nav]').forEach(el=>{
+  el.addEventListener('click',e=>{e.preventDefault();goTo(el.dataset.nav);});
+});
+
+let io;
+function observeReveals(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  }),{threshold:.12});
+  document.querySelectorAll('.page.active .reveal:not(.in)').forEach(el=>io.observe(el));
+}
+observeReveals();
+
+document.getElementById('assessForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const text=`Assalamualaikum! Mera naam ${f.get('name')} hai. Mujhe ${f.get('route')} ke baray mein free assessment chahiye. ${f.get('msg')||''}`;
+  window.open('https://wa.me/923452349199?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>
