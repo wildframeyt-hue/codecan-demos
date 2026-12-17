@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demure Beauty Salon Multan — Makeup &amp; Hair Specialist in Wapda Town Phase 2, Multan</title>
+<style>:root{--accent:#7c4a6e;--accent2:#e6c3d9;--bg:#fdf4f9;--dark:#33182c;--radius:6px}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.25rem;color:var(--accent)}nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:6px}
+.burger span{display:block;width:28px;height:3px;background:var(--accent);border-radius:2px;transition:transform .35s ease,opacity .3s ease}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:flex}
+ nav .links{position:absolute;top:100%;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--accent2);padding:0 5vw;max-height:0;overflow:hidden;transition:max-height .45s ease,padding .45s ease}
+ nav .links.open{max-height:320px;padding:12px 5vw 18px}
+ nav .links button{text-align:left;padding:12px 2px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
+ nav .links.open button{opacity:1;transform:none}
+ nav .links.open button:nth-child(1){transition-delay:.05s}nav .links.open button:nth-child(2){transition-delay:.13s}
+ nav .links.open button:nth-child(3){transition-delay:.21s}nav .links.open button:nth-child(4){transition-delay:.29s}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec17-b-demure-beauty-salon-multan/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;max-width:900px}.hero p{font-size:1.15rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:70px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.1rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.2rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+footer{padding:34px 6vw;background:var(--dark);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{color:var(--accent2)}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+</style></head><body>
+<nav><b>Demure Beauty Salon Multan</b><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="links" id="navlinks">
+<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+</div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Makeup &amp; Hair Specialist · Wapda Town Phase 2, Multan</p><h1>Nanoplastia, keratin &amp; bridal makeup in Multan</h1><p>Makeup and hair specialist in Wapda Town Phase 2, Multan — appointment only. Nanoplastia, hair colour, keratin, facials and bridal makeup. Book on WhatsApp 0370 6483414.</p><a class="cta" href="https://wa.me/923706483414">Book on WhatsApp</a></div></header>
+<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img2.jpg" alt="Nanoplastia"><div><h3>Nanoplastia</h3><p>By Demure Beauty Salon Multan, Wapda Town Phase 2, Multan.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img3.jpg" alt="Hair Colour"><div><h3>Hair Colour</h3><p>By Demure Beauty Salon Multan, Wapda Town Phase 2, Multan.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img4.jpg" alt="Keratin"><div><h3>Keratin</h3><p>By Demure Beauty Salon Multan, Wapda Town Phase 2, Multan.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img5.jpg" alt="Facial Care"><div><h3>Facial Care</h3><p>By Demure Beauty Salon Multan, Wapda Town Phase 2, Multan.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img6.jpg" alt="Bridal Makeup"><div><h3>Bridal Makeup</h3><p>By Demure Beauty Salon Multan, Wapda Town Phase 2, Multan.</p></div></article></div><div class="stats"><div><b>570</b>Instagram followers</div><div><b>119</b>Posts</div><div><b>Wapda Town</b>Phase 2, Multan</div></div></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Makeup and hair specialist in Wapda Town Phase 2, Multan — appointment only. Nanoplastia, hair colour, keratin, facials and bridal makeup. Book on WhatsApp 0370 6483414.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img2.jpg" alt="Nanoplastia Treatment"><div><h3>Nanoplastia Treatment</h3><p>Now in Multan: silky, shiny, frizz-free hair for 6–8 months, formaldehyde-free — as shared in our December post.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img3.jpg" alt="Hair Cut, Colour &amp; Keratin"><div><h3>Hair Cut, Colour &amp; Keratin</h3><p>Hair cut, global colour, balayage, highlights and keratin — everything your hair needs.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img4.jpg" alt="Facial &amp; Skin Care"><div><h3>Facial &amp; Skin Care</h3><p>Facials, hydra facial, skin polishing and clean-ups alongside hair care.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img5.jpg" alt="Bridal &amp; Party Makeup"><div><h3>Bridal &amp; Party Makeup</h3><p>Bridal, engagement and party makeup by appointment in Wapda Town Phase 2, Multan.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec17-b-demure-beauty-salon-multan/img6.jpg" alt="Demure Beauty Salon Multan"><div><h2>About Demure Beauty Salon Multan</h2><p class="lead">Demure Beauty Salon Multan is a makeup and hair specialist in Wapda Town Phase 2, Multan, working by appointment only. December highlights include nanoplastia treatment for rough, dry and frizzy hair, plus hair colour, keratin, facials and bridal makeup — book on WhatsApp.</p><div class="stats"><div><b>570</b>Instagram followers</div><div><b>119</b>Posts</div><div><b>Wapda Town</b>Phase 2, Multan</div></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>Demure Beauty Salon Multan</b> — Makeup &amp; Hair Specialist</p><p>WhatsApp: <a href="https://wa.me/923706483414">0370 6483414</a></p><p>Instagram: <a href="https://instagram.com/demure_beauty_salon">@demure_beauty_salon</a></p><p>Location: Wapda Town Phase 2, Multan</p><p><a class="cta" href="https://wa.me/923706483414">Book on WhatsApp</a></p></div></section></div>
+</main>
+<footer><span>Demure Beauty Salon Multan · Wapda Town Phase 2, Multan</span><a href="https://instagram.com/demure_beauty_salon">@demure_beauty_salon</a></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+</script></body></html>

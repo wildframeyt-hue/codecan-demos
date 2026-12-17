@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homes Salon Lahore — Skin, Hair &amp; Makeover Services in Johar Town Phase 2, Lahore</title>
+<style>:root{--accent:#8e2a4e;--accent2:#f2c4ce;--bg:#fff8f9;--dark:#2b1220;--radius:120px 120px 18px 18px;--font:'Segoe UI',Arial,sans-serif;--align:center}
+*{box-sizing:border-box;margin:0}body{font-family:var(--font);background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.25rem;color:var(--accent)}nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:30}
+.burger span{display:block;width:26px;height:3px;background:var(--accent);margin:6px auto;border-radius:2px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:block}
+ nav .links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+ nav .links.open{opacity:1;pointer-events:auto}
+ nav .links button{font-size:1.6rem;opacity:0;transform:translateY(18px)}
+ nav .links.open button{animation:stagger .45s ease forwards}
+ nav .links.open button:nth-child(1){animation-delay:.05s}nav .links.open button:nth-child(2){animation-delay:.13s}
+ nav .links.open button:nth-child(3){animation-delay:.21s}nav .links.open button:nth-child(4){animation-delay:.29s}
+ @keyframes stagger{to{opacity:1;transform:none}}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:var(--align);padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec17-a-homes-salon-lahore/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;max-width:900px}.hero p{font-size:1.15rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:70px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.1rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.2rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+footer{padding:34px 6vw;background:var(--dark);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{color:var(--accent2)}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+</style></head><body>
+<nav><b>Homes Salon Lahore</b>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="links" id="navlinks">
+<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+</div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Skin, Hair &amp; Makeover Services · Johar Town Phase 2, Lahore</p><h1>Hair transformations in Johar Town, Lahore</h1><p>Beauty salon for all skin, hair, makeover services and treatments in Johar Town Phase 2, Lahore — permanent hair straightening, balayage, streaks and Bluetox hair repair. WhatsApp to book.</p><a class="cta" href="https://wa.me/923364246079">Book on WhatsApp</a></div></header>
+<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img2.jpg" alt="Hair Straightening"><div><h3>Hair Straightening</h3><p>By Homes Salon Lahore, Johar Town Phase 2, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img3.jpg" alt="Balayage"><div><h3>Balayage</h3><p>By Homes Salon Lahore, Johar Town Phase 2, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img4.jpg" alt="Hair Streaks"><div><h3>Hair Streaks</h3><p>By Homes Salon Lahore, Johar Town Phase 2, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img5.jpg" alt="Bluetox Repair"><div><h3>Bluetox Repair</h3><p>By Homes Salon Lahore, Johar Town Phase 2, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img6.jpg" alt="Fashion Dye"><div><h3>Fashion Dye</h3><p>By Homes Salon Lahore, Johar Town Phase 2, Lahore.</p></div></article></div><div class="stats"><div><b>442</b>Instagram followers</div><div><b>257</b>Posts</div><div><b>Johar Town</b>Phase 2, Lahore</div></div></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Beauty salon for all skin, hair, makeover services and treatments in Johar Town Phase 2, Lahore — permanent hair straightening, balayage, streaks and Bluetox hair repair. WhatsApp to book.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img2.jpg" alt="Permanent Hair Straightening"><div><h3>Permanent Hair Straightening</h3><p>Permanent hair straightening transformations, shared in recent reels.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img3.jpg" alt="Balayage &amp; Streaks"><div><h3>Balayage &amp; Streaks</h3><p>Balayage, beautiful hair streaks and fashion dye work.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img4.jpg" alt="Bluetox Hair Repair"><div><h3>Bluetox Hair Repair</h3><p>Bluetox hair repairing treatment with before-and-after results.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-homes-salon-lahore/img5.jpg" alt="Skin &amp; Makeover"><div><h3>Skin &amp; Makeover</h3><p>All skin, hair, makeover services and treatments under one roof.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec17-a-homes-salon-lahore/img6.jpg" alt="Homes Salon Lahore"><div><h2>About Homes Salon Lahore</h2><p class="lead">Homes Salon Lahore, now in Johar Town Phase 2 near Emporium Mall, offers skin, hair and makeover services and treatments. Recent reels show permanent hair straightening, balayage, blue-green hair dye and Bluetox repair results.</p><div class="stats"><div><b>442</b>Instagram followers</div><div><b>257</b>Posts</div><div><b>Johar Town</b>Phase 2, Lahore</div></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>Homes Salon Lahore</b> — Skin, Hair &amp; Makeover Services</p><p>WhatsApp: <a href="https://wa.me/923364246079">0336-4246079</a></p><p>Instagram: <a href="https://instagram.com/homes_salonlahore">@homes_salonlahore</a></p><p>Location: Johar Town Phase 2, Lahore</p><p><a class="cta" href="https://wa.me/923364246079">Book on WhatsApp</a></p></div></section></div>
+</main>
+<footer><span>Homes Salon Lahore · Johar Town Phase 2, Lahore</span><a href="https://instagram.com/homes_salonlahore">@homes_salonlahore</a></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+</script></body></html>

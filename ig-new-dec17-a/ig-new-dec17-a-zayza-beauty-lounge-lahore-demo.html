@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zayza Beauty Lounge — Hair, Facials &amp; Bridal Makeup in Wapda Town, Lahore</title>
+<style>:root{--accent:#0f4c5c;--accent2:#7fd1c0;--bg:#f2faf8;--dark:#0c2429;--radius:14px;--font:'Helvetica Neue',Arial,sans-serif;--align:left}
+*{box-sizing:border-box;margin:0}body{font-family:var(--font);background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.25rem;color:var(--accent)}nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:30}
+.burger span{display:block;width:26px;height:3px;background:var(--accent);margin:6px auto;border-radius:2px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:block}
+ nav .links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+ nav .links.open{opacity:1;pointer-events:auto}
+ nav .links button{font-size:1.6rem;opacity:0;transform:translateY(18px)}
+ nav .links.open button{animation:stagger .45s ease forwards}
+ nav .links.open button:nth-child(1){animation-delay:.05s}nav .links.open button:nth-child(2){animation-delay:.13s}
+ nav .links.open button:nth-child(3){animation-delay:.21s}nav .links.open button:nth-child(4){animation-delay:.29s}
+ @keyframes stagger{to{opacity:1;transform:none}}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:var(--align);padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;max-width:900px}.hero p{font-size:1.15rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:70px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.1rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.2rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+footer{padding:34px 6vw;background:var(--dark);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{color:var(--accent2)}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+</style></head><body>
+<nav><b>Zayza Beauty Lounge</b>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="links" id="navlinks">
+<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+</div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Hair, Facials &amp; Bridal Makeup · Wapda Town, Lahore</p><h1>A ladies-only beauty lounge in Wapda Town</h1><p>Hair, facials and bridal makeup for women — female only, open daily 12:15 pm to 9 pm at Plot 193, opposite Sapphire, Wapda Town, near Shaukat Khanum Hospital. Flat 30% off hair colouring, ending soon.</p><a class="cta" href="https://wa.me/923076579798">Book on WhatsApp</a></div></header>
+<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img2.jpg" alt="Balayage"><div><h3>Balayage</h3><p>By Zayza Beauty Lounge, Wapda Town, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img3.jpg" alt="Hair Colour"><div><h3>Hair Colour</h3><p>By Zayza Beauty Lounge, Wapda Town, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img4.jpg" alt="Facial Glow"><div><h3>Facial Glow</h3><p>By Zayza Beauty Lounge, Wapda Town, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img5.jpg" alt="Bridal Makeup"><div><h3>Bridal Makeup</h3><p>By Zayza Beauty Lounge, Wapda Town, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img6.jpg" alt="Blow-Dry"><div><h3>Blow-Dry</h3><p>By Zayza Beauty Lounge, Wapda Town, Lahore.</p></div></article></div><div class="stats"><div><b>128</b>Instagram followers</div><div><b>37</b>Posts</div><div><b>12:15–9 pm</b>Open daily</div></div></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Hair, facials and bridal makeup for women — female only, open daily 12:15 pm to 9 pm at Plot 193, opposite Sapphire, Wapda Town, near Shaukat Khanum Hospital. Flat 30% off hair colouring, ending soon.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img2.jpg" alt="Hair Colouring"><div><h3>Hair Colouring</h3><p>Flat 30% off all hair colouring — balayage, highlights, lowlights and microlights.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img3.jpg" alt="Hair Services"><div><h3>Hair Services</h3><p>Hair wash, cut, blow-dry and styling by the Zayza team.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img4.jpg" alt="Facials"><div><h3>Facials</h3><p>Facials and skin glow sessions at the ladies-only lounge.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img5.jpg" alt="Bridal Makeup"><div><h3>Bridal Makeup</h3><p>Bridal makeup for your big day — book on WhatsApp.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec17-a-zayza-beauty-lounge-lahore/img6.jpg" alt="Zayza Beauty Lounge"><div><h2>About Zayza Beauty Lounge</h2><p class="lead">Zayza Beauty Lounge is a female-only salon in Wapda Town, Lahore, near Shaukat Khanum Hospital, open daily 12:15 pm to 9 pm. It offers hair, facials and bridal makeup, with a flat 30% off hair colouring offer running now.</p><div class="stats"><div><b>128</b>Instagram followers</div><div><b>37</b>Posts</div><div><b>12:15–9 pm</b>Open daily</div></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>Zayza Beauty Lounge</b> — Hair, Facials &amp; Bridal Makeup</p><p>WhatsApp: <a href="https://wa.me/923076579798">0307-6579798</a></p><p>Instagram: <a href="https://instagram.com/zayzabeautylounge">@zayzabeautylounge</a></p><p>Location: Wapda Town, Lahore</p><p><a class="cta" href="https://wa.me/923076579798">Book on WhatsApp</a></p></div></section></div>
+</main>
+<footer><span>Zayza Beauty Lounge · Wapda Town, Lahore</span><a href="https://instagram.com/zayzabeautylounge">@zayzabeautylounge</a></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+</script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M by Maham — Luxury Bridal &amp; Soft Glam in Lake City, Lahore</title>
+<style>:root{--accent:#1f2a44;--accent2:#c9a86a;--bg:#f6f4ef;--dark:#121826;--radius:2px;--font:Georgia,serif;--align:center}
+*{box-sizing:border-box;margin:0}body{font-family:var(--font);background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.25rem;color:var(--accent)}nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:30}
+.burger span{display:block;width:26px;height:3px;background:var(--accent);margin:6px auto;border-radius:2px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:block}
+ nav .links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+ nav .links.open{opacity:1;pointer-events:auto}
+ nav .links button{font-size:1.6rem;opacity:0;transform:translateY(18px)}
+ nav .links.open button{animation:stagger .45s ease forwards}
+ nav .links.open button:nth-child(1){animation-delay:.05s}nav .links.open button:nth-child(2){animation-delay:.13s}
+ nav .links.open button:nth-child(3){animation-delay:.21s}nav .links.open button:nth-child(4){animation-delay:.29s}
+ @keyframes stagger{to{opacity:1;transform:none}}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:var(--align);padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec17-a-m-by-maham-lahore/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;max-width:900px}.hero p{font-size:1.15rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:70px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.1rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.2rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+footer{padding:34px 6vw;background:var(--dark);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{color:var(--accent2)}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+</style></head><body>
+<nav><b>M by Maham</b>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="links" id="navlinks">
+<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+</div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Luxury Bridal &amp; Soft Glam · Lake City, Lahore</p><h1>Luxury bridal and soft glam in Lake City</h1><p>Where beauty meets elegance — luxury bridal and soft glam makeup in Lake City, Lahore. Bridal bookings open; DM to reserve your date.</p><a class="cta" href="https://instagram.com/mbymaham.pk">DM on Instagram</a></div></header>
+<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img2.jpg" alt="Signature Bridal"><div><h3>Signature Bridal</h3><p>By M by Maham, Lake City, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img3.jpg" alt="Soft Glam"><div><h3>Soft Glam</h3><p>By M by Maham, Lake City, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img4.jpg" alt="Saree Glam"><div><h3>Saree Glam</h3><p>By M by Maham, Lake City, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img5.jpg" alt="Glam Transition"><div><h3>Glam Transition</h3><p>By M by Maham, Lake City, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img6.jpg" alt="Bridal Elegance"><div><h3>Bridal Elegance</h3><p>By M by Maham, Lake City, Lahore.</p></div></article></div><div class="stats"><div><b>933</b>Instagram followers</div><div><b>90</b>Posts</div><div><b>Lake City</b>Lahore</div></div></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Where beauty meets elegance — luxury bridal and soft glam makeup in Lake City, Lahore. Bridal bookings open; DM to reserve your date.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img2.jpg" alt="Signature Bridal Glam"><div><h3>Signature Bridal Glam</h3><p>Signature bridal glam with dreamy hues, captivating eyes and timeless royalty.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img3.jpg" alt="Soft Glam"><div><h3>Soft Glam</h3><p>Soft sculpted features, luminous skin and timeless bridal elegance.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img4.jpg" alt="Saree Glam"><div><h3>Saree Glam</h3><p>A little pink, a little magic — saree glam transformations.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img5.jpg" alt="Makeup Transitions"><div><h3>Makeup Transitions</h3><p>Glam transition reels showing the full M by Maham transformation.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec17-a-m-by-maham-lahore/img6.jpg" alt="M by Maham"><div><h2>About M by Maham</h2><p class="lead">M by Maham is a bridal makeup artist in Lake City, Lahore, known for luxury bridal and soft glam looks. Recent reels feature Neha Maneka in signature soft-sculpted glam, and bridal bookings are open.</p><div class="stats"><div><b>933</b>Instagram followers</div><div><b>90</b>Posts</div><div><b>Lake City</b>Lahore</div></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>M by Maham</b> — Luxury Bridal &amp; Soft Glam</p><p>Instagram: <a href="https://instagram.com/mbymaham.pk">@mbymaham.pk</a></p><p>Location: Lake City, Lahore</p><p><a class="cta" href="https://instagram.com/mbymaham.pk">DM on Instagram</a></p></div></section></div>
+</main>
+<footer><span>M by Maham · Lake City, Lahore</span><a href="https://instagram.com/mbymaham.pk">@mbymaham.pk</a></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+</script></body></html>
