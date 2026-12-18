@@ -13,11 +13,11 @@ nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var
 @media(max-width:760px){
  .burger{display:flex}
  nav .links{position:absolute;top:100%;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--accent2);padding:0 5vw;max-height:0;overflow:hidden;transition:max-height .45s ease,padding .45s ease}
- nav .links.open{max-height:320px;padding:12px 5vw 18px}
+ nav .links.open{max-height:460px;padding:12px 5vw 18px}
  nav .links button{text-align:left;padding:12px 2px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
  nav .links.open button{opacity:1;transform:none}
  nav .links.open button:nth-child(1){transition-delay:.05s}nav .links.open button:nth-child(2){transition-delay:.13s}
- nav .links.open button:nth-child(3){transition-delay:.21s}nav .links.open button:nth-child(4){transition-delay:.29s}
+ nav .links.open button:nth-child(3){transition-delay:.21s}nav .links.open button:nth-child(4){transition-delay:.29s}nav .links.open button:nth-child(5){transition-delay:.37s}nav .links.open button:nth-child(6){transition-delay:.45s}
 }
 .page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
 .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec17-b-grab-a-gift-lahore/img1.jpg') center/cover fixed}
@@ -32,20 +32,47 @@ h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--accent);margin-bottom:18px}.lead
 .reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
 footer{padding:34px 6vw;background:var(--dark);color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{color:var(--accent2)}
 .contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.gal img{width:100%;height:300px;object-fit:cover;border-radius:22px;transition:transform .5s}.gal img:hover{transform:scale(1.03)}
+.why{background:var(--dark);color:#fff}.why h2{color:var(--accent2)}.why .card{background:#4d1022;color:#fff}.why .card h3{color:var(--accent2)}
+details{background:#fff;border-radius:18px;padding:20px 24px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.07)}summary{cursor:pointer;font-weight:bold;color:var(--accent);font-size:1.05rem}details p{margin-top:10px;line-height:1.6}
+form label{display:block;margin:14px 0 6px;font-weight:bold}form input,form select,form textarea{width:100%;padding:13px;border:1px solid var(--accent2);border-radius:12px;font:inherit;background:#fff}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;width:100%}.foot h4{color:var(--accent2);margin-bottom:10px}.foot p,.foot a{display:block;margin:6px 0;line-height:1.55}
 </style></head><body>
 <nav><b>Grab a Gift</b><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="links" id="navlinks">
-<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+<button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="gallery">Gallery</button><button data-page="about">About</button><button data-page="faq">FAQ</button><button data-page="contact">Contact</button>
 </div></nav>
 <main>
 <div class="page active" id="page-home">
 <header class="hero"><div><p>Luxury Gift Hampers &amp; Custom Gifts · Lahore</p><h1>Luxury gift hampers &amp; bouquets in Lahore</h1><p>Luxury gift hampers, custom gifts, bouquets and handmade treats for birthdays, weddings and corporate gifting. Lahore delivery available, nationwide delivery across Pakistan. Order on WhatsApp 0316 7657511.</p><a class="cta" href="https://wa.me/923167657511">Order on WhatsApp</a></div></header>
-<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img2.jpg" alt="Gift Hampers"><div><h3>Gift Hampers</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img3.jpg" alt="Teddy Gift Box"><div><h3>Teddy Gift Box</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img4.jpg" alt="Bouquets"><div><h3>Bouquets</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img5.jpg" alt="Mehndi Favours"><div><h3>Mehndi Favours</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img6.jpg" alt="Custom Gifts"><div><h3>Custom Gifts</h3><p>By Grab a Gift, Lahore.</p></div></article></div><div class="stats"><div><b>220</b>Instagram followers</div><div><b>101</b>Posts</div><div><b>Lahore</b>+ nationwide delivery</div></div></section>
-</div>
+<section><h2>Featured work</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img2.jpg" alt="Gift Hampers"><div><h3>Gift Hampers</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img3.jpg" alt="Teddy Gift Box"><div><h3>Teddy Gift Box</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img4.jpg" alt="Bouquets"><div><h3>Bouquets</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img5.jpg" alt="Mehndi Favours"><div><h3>Mehndi Favours</h3><p>By Grab a Gift, Lahore.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img6.jpg" alt="Custom Gifts"><div><h3>Custom Gifts</h3><p>By Grab a Gift, Lahore.</p></div></article></div><div class="stats"><div><b>220</b>Instagram followers</div><div><b>101</b>Posts</div><div><b>Lahore</b>+ nationwide delivery</div></div></section><section class="why"><h2>Why Grab a Gift</h2><div class="grid">
+<article class="card reveal"><div><h3>Ready to gift</h3><p>Premium packaging on hampers, bouquets and gift boxes — no wrapping stress, just hand it over.</p></div></article>
+<article class="card reveal"><div><h3>Made for your occasion</h3><p>Birthdays, weddings, Baat Paki, mehndi favours and corporate gifting, customized to the person and the event.</p></div></article>
+<article class="card reveal"><div><h3>Lahore + nationwide</h3><p>Lahore delivery available, with nationwide delivery across Pakistan — order on WhatsApp 0316 7657511.</p></div></article>
+</div></section></div>
 <div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Luxury gift hampers, custom gifts, bouquets and handmade treats for birthdays, weddings and corporate gifting. Lahore delivery available, nationwide delivery across Pakistan. Order on WhatsApp 0316 7657511.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img2.jpg" alt="Pink “Lucky” Mug &amp; Teddy Bear Gift Box — Rs. 2,199"><div><h3>Pink “Lucky” Mug &amp; Teddy Bear Gift Box — Rs. 2,199</h3><p>Our December gift box: pink Lucky mug and teddy bear, packed with pearls and soft pink satin — ready to gift, no wrapping stress.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img3.jpg" alt="Customized Hampers &amp; Bouquets"><div><h3>Customized Hampers &amp; Bouquets</h3><p>Customized gifts, hampers and flower bouquets with premium packaging for every occasion.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img4.jpg" alt="Baat Paki &amp; Mehndi Favours"><div><h3>Baat Paki &amp; Mehndi Favours</h3><p>Baat Paki and mehndi favours, plus baskets and decor for mehndi, mayo and dholki events.</p></div></article><article class="card reveal"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img5.jpg" alt="Birthdays, Weddings &amp; Corporate"><div><h3>Birthdays, Weddings &amp; Corporate</h3><p>Bouquets and personalised gifts for birthdays, weddings and corporate gifting, delivered in Lahore and nationwide.</p></div></article></div></section></div>
 <div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec17-b-grab-a-gift-lahore/img6.jpg" alt="Grab a Gift"><div><h2>About Grab a Gift</h2><p class="lead">Grab a Gift makes luxury gift hampers and custom gifts in Lahore — bouquets, handmade treats and personalised gifts for birthdays, weddings and corporate occasions, with Lahore delivery and nationwide delivery across Pakistan. Order on WhatsApp.</p><div class="stats"><div><b>220</b>Instagram followers</div><div><b>101</b>Posts</div><div><b>Lahore</b>+ nationwide delivery</div></div></div></section></div>
-<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>Grab a Gift</b> — Luxury Gift Hampers &amp; Custom Gifts</p><p>WhatsApp: <a href="https://wa.me/923167657511">0316 7657511</a></p><p>Instagram: <a href="https://instagram.com/grabagiftco">@grabagiftco</a></p><p>Location: Lahore</p><p><a class="cta" href="https://wa.me/923167657511">Order on WhatsApp</a></p></div></section></div>
+<div class="page" id="page-gallery"><section><h2>Gallery</h2><p class="lead">Recent hampers, bouquets and custom gifts from Grab a Gift, Lahore.</p><br><div class="gal">
+<img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img1.jpg" alt="Grab a Gift work 1"><img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img2.jpg" alt="Grab a Gift work 2"><img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img3.jpg" alt="Grab a Gift work 3"><img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img4.jpg" alt="Grab a Gift work 4"><img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img5.jpg" alt="Grab a Gift work 5"><img class="reveal" src="images/ig-new-dec17-b-grab-a-gift-lahore/img6.jpg" alt="Grab a Gift work 6">
+</div><br><a class="cta" href="https://wa.me/923167657511">Order yours on WhatsApp</a></section></div>
+<div class="page" id="page-faq"><section><h2>Frequently asked questions</h2>
+<details open><summary>How do I order?</summary><p>Message us on WhatsApp at 0316 7657511 or DM @grabagiftco on Instagram with the occasion and your budget — we will suggest options and confirm your order there.</p></details>
+<details><summary>Do you deliver outside Lahore?</summary><p>Yes. Lahore delivery is available, and we also deliver nationwide across Pakistan.</p></details>
+<details><summary>Can I customize a hamper or bouquet?</summary><p>Yes — customized hampers, bouquets and personalised gifts are our specialty, for birthdays, weddings and corporate gifting.</p></details>
+<details><summary>Do you make mehndi and Baat Paki favours?</summary><p>Yes, including Baat Paki and mehndi favours, baskets and decor for mehndi, mayo and dholki events.</p></details>
+<details><summary>What is in the Pink “Lucky” Mug &amp; Teddy Bear Gift Box?</summary><p>Our December gift box at Rs. 2,199: a pink Lucky mug and teddy bear, packed with pearls and soft pink satin — ready to gift.</p></details>
+</section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; booking</h2><div class="contactbox"><p><b>Grab a Gift</b> — Luxury Gift Hampers &amp; Custom Gifts</p><p>WhatsApp: <a href="https://wa.me/923167657511">0316 7657511</a></p><p>Instagram: <a href="https://instagram.com/grabagiftco">@grabagiftco</a></p><p>Location: Lahore</p><form id="enquiry"><label>Your name</label><input id="f-name" placeholder="Name">
+<label>Occasion</label><select id="f-occ"><option>Birthday</option><option>Wedding</option><option>Baat Paki / Mehndi</option><option>Corporate</option><option>Just because</option></select>
+<label>What would you like?</label><textarea id="f-msg" rows="3" placeholder="Hamper, bouquet, gift box…"></textarea>
+<p><button class="cta" type="submit">Send enquiry on WhatsApp</button></p></form></div></section></div>
 </main>
-<footer><span>Grab a Gift · Lahore</span><a href="https://instagram.com/grabagiftco">@grabagiftco</a></footer>
+<footer><div class="foot">
+<div><h4>Grab a Gift</h4><p>Luxury gift hampers &amp; custom gifts in Lahore, with nationwide delivery across Pakistan.</p></div>
+<div><h4>Explore</h4><a href="#" onclick="showPage('services');return false">Services</a><a href="#" onclick="showPage('gallery');return false">Gallery</a><a href="#" onclick="showPage('about');return false">About</a><a href="#" onclick="showPage('faq');return false">FAQ</a></div>
+<div><h4>Occasions</h4><p>Birthdays</p><p>Weddings &amp; Baat Paki</p><p>Mehndi favours</p><p>Corporate gifting</p></div>
+<div><h4>Contact</h4><a href="https://wa.me/923167657511">WhatsApp 0316 7657511</a><a href="https://instagram.com/grabagiftco">@grabagiftco</a><p>Lahore, Pakistan</p></div>
+</div></footer>
 <script>
 const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
 burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
@@ -57,5 +84,8 @@ document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('cl
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
 function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
 observe();
+document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefault();
+const t=`Assalam o Alaikum Grab a Gift! Main ${document.getElementById('f-name').value||'—'} hun. Occasion: ${document.getElementById('f-occ').value}. ${document.getElementById('f-msg').value}`;
+window.open('https://wa.me/923167657511?text='+encodeURIComponent(t),'_blank');});
 window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
 </script></body></html>
