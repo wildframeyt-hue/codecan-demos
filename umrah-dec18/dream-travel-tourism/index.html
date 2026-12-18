@@ -1,71 +1,98 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dream Travel & Tourism — Umrah Packages Karachi</title><style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
-:root{--bg:#f7f1e3;--ink:#2b2118;--acc:#8a6d1f;--acc2:#14532d;--card:#fffaf0;--nav:rgba(247,241,227,.92)}
-body.dark{--bg:#0b1220;--ink:#f3ead2;--acc:#c9a227;--acc2:#1f7a5c;--card:#131c30;--nav:rgba(11,18,32,.92)}
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--acc)}
-.logo{font-size:20px;letter-spacing:1px}.logo b{color:var(--acc)}
-nav.desktop{display:flex;gap:26px}nav.desktop a{color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
-nav.desktop a:hover,nav.desktop a.on{color:var(--acc)}
-.burger{display:none;width:46px;height:46px;border:1px solid var(--acc);border-radius:12px;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
-.burger span{display:block;width:24px;height:2px;background:var(--acc);transition:.4s}
-.burger.x span:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger.x span:nth-child(2){opacity:0}.burger.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.mmenu{position:fixed;inset:0;z-index:49;background:var(--nav);backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:.45s}
-.mmenu.open{opacity:1;pointer-events:auto}
-.mmenu a{font-size:34px;color:var(--ink);text-decoration:none;padding:10px;opacity:0;transform:translateY(26px);cursor:pointer}
-.mmenu.open a{animation:stag .5s forwards}.mmenu.open a:nth-child(2){animation-delay:.08s}.mmenu.open a:nth-child(3){animation-delay:.16s}.mmenu.open a:nth-child(4){animation-delay:.24s}
-@keyframes stag{to{opacity:1;transform:none}}
-.page{display:none}.page.on{display:block;animation:fade .6s}@keyframes fade{from{opacity:0;transform:translateY(18px)}}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:120px 5vw 60px;perspective:1200px}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--acc);font-size:13px;margin-bottom:18px}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.05;font-weight:400}h1 em{color:var(--acc)}
-.lead{margin:22px 0;font-size:18px;line-height:1.7;opacity:.88;max-width:560px}
-.btn{display:inline-block;background:var(--acc2);color:#fff;padding:16px 30px;border-radius:40px;text-decoration:none;font-size:16px;margin-right:12px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--acc)}
-.heroimg{transform-style:preserve-3d;transition:transform .3s}
-.heroimg img{width:100%;border-radius:26px;box-shadow:0 40px 80px rgba(0,0,0,.35);aspect-ratio:4/5;object-fit:cover}
-.chip{position:absolute;background:var(--card);border:1px solid var(--acc);padding:12px 18px;border-radius:16px;box-shadow:0 16px 34px rgba(0,0,0,.25);font-size:15px}
-.sec{padding:80px 5vw}.sec h2{font-size:clamp(30px,4vw,48px);font-weight:400;margin-bottom:14px}.sec h2 em{color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:36px}
-.card{background:var(--card);border:1px solid rgba(138,109,31,.35);border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}
-.card:hover{transform:translateY(-8px) rotateX(3deg);box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.card img{width:100%;height:220px;object-fit:cover}.card .b{padding:24px}.card h3{font-size:23px;margin-bottom:10px;font-weight:400}
-.card p{line-height:1.65;opacity:.88}.price{color:var(--acc);font-size:20px;margin:12px 0}
-.reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.vis{opacity:1;transform:none}
-.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;background:var(--acc);width:420px;height:420px;top:-120px;right:-120px}
-footer{padding:50px 5vw;border-top:1px solid var(--acc);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.wafloat{position:fixed;bottom:22px;right:22px;z-index:60;background:#1faa55;color:#fff;padding:15px 24px;border-radius:40px;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.3)}
-input,textarea{width:100%;padding:15px;margin:8px 0 16px;border-radius:12px;border:1px solid var(--acc);background:var(--card);color:var(--ink);font-size:16px}
-@media(max-width:820px){nav.desktop{display:none}.burger{display:flex}.hero{grid-template-columns:1fr;padding-top:104px}.heroimg img{aspect-ratio:4/3}}
-</style></head>
-<body class="dark"><div class="orb"></div>
-<header><div class="logo"><b>Dream Travel</b>  & Tourism</div>
-<nav class="desktop"><a data-p="home" class="on" onclick="go('home')">Home</a><a data-p="packages" onclick="go('packages')">Packages</a><a data-p="about" onclick="go('about')">About</a><a data-p="contact" onclick="go('contact')">Contact</a></nav>
-<button class="burger" id="bg" onclick="togM()" aria-label="Menu"><span></span><span></span><span></span></button></header>
-<div class="mmenu" id="mm"><a onclick="go('home')">Home</a><a onclick="go('packages')">Packages</a><a onclick="go('about')">About</a><a onclick="go('contact')">Contact</a></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream Travel & Tourism — Umrah Packages Karachi</title><meta name="description" content="Dream Travel & Tourism Karachi — Umrah packages, dates, ziyarat aur WhatsApp booking."><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Georgia,serif;background:#0e1424;color:#f4ecd9;line-height:1.65}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#10182e;color:#fff;box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.logo{font-size:1.25rem;font-weight:bold}.logo span{color:#c9a227}
+nav.desk a{color:#fff;text-decoration:none;margin-left:20px;font-size:.95rem}nav.desk a:hover,nav.desk a.on{color:#c9a227}
+.burger{display:none;background:#c9a227;border:0;border-radius:10px;width:46px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:22px;height:3px;background:#10182e;border-radius:2px;transition:.35s}
+.burger.x i:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mmenu{position:fixed;inset:64px 0 auto 0;background:#10182e;z-index:49;padding:10px 5vw 22px;transform:translateY(-115%);transition:.45s cubic-bezier(.2,.9,.3,1);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.mmenu.open{transform:none}.mmenu a{display:block;color:#fff;text-decoration:none;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.15);font-size:1.05rem;opacity:0;transform:translateY(12px)}
+.mmenu.open a{animation:up .4s forwards}.mmenu a:nth-child(2){animation-delay:.06s}.mmenu a:nth-child(3){animation-delay:.12s}.mmenu a:nth-child(4){animation-delay:.18s}.mmenu a:nth-child(5){animation-delay:.24s}.mmenu a:nth-child(6){animation-delay:.3s}.mmenu a:nth-child(7){animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
+.page{display:none}.page.on{display:block;animation:fade .5s}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{position:relative;padding:9vh 5vw;color:#fff;background:linear-gradient(120deg,#10182e 30%,rgba(0,0,0,.35)),url('img/p1.jpg') center/cover;overflow:hidden}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.12;max-width:14ch}.hero h1 em{color:#c9a227}
+.hero p{max-width:56ch;margin:18px 0;font-size:1.08rem}
+.btn{display:inline-block;background:#c9a227;color:#141414;padding:13px 26px;border-radius:40px;text-decoration:none;font-weight:bold;margin:6px 8px 6px 0;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+section{padding:56px 5vw}h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}h2 em{color:#c9a227}.sub{opacity:.85;max-width:65ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#182238;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.14);transition:.35s;transform-style:preserve-3d}.card:hover{transform:translateY(-8px) rotateX(3deg)}
+.card img{width:100%;height:190px;object-fit:cover}.card .b{padding:20px}.card h3{margin-bottom:6px}.meta{color:#c9a227;font-weight:bold;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.stat{background:#10182e;color:#fff;border-radius:16px;padding:26px 12px}.stat b{font-size:1.7rem;color:#c9a227;display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.step{background:#182238;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.1)}.step b{color:#c9a227;font-size:1.4rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.gal img{width:100%;height:260px;object-fit:cover;border-radius:16px;transition:.4s}.gal img:hover{transform:scale(1.03)}
+details{background:#182238;border-radius:14px;padding:18px 22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.08)}summary{cursor:pointer;font-weight:bold;font-size:1.05rem}
+form{background:#182238;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-width:640px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #bbb;border-radius:10px;font:inherit;background:#fff;color:#222}
+footer{background:#10182e;color:#fff;padding:44px 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}footer a{color:#c9a227;text-decoration:none;display:block;margin:6px 0}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:14px 20px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:60}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center}.split img{width:100%;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+ul.tick{list-style:none}ul.tick li{padding:7px 0 7px 30px;position:relative}ul.tick li:before{content:'✓';position:absolute;left:0;color:#c9a227;font-weight:bold}
+@media(max-width:820px){nav.desk{display:none}.burger{display:flex}.hero{padding:7vh 6vw}section{padding:44px 6vw}}
+</style></head><body>
+<header><div class="logo">Dream <span>Travel & Tourism</span></div><nav class="desk"><a href="#" data-p="home" class="on">Home</a><a href="#" data-p="packages" class="">Packages</a><a href="#" data-p="about" class="">About</a><a href="#" data-p="gallery" class="">Gallery</a><a href="#" data-p="why" class="">Why Us</a><a href="#" data-p="faq" class="">FAQ</a><a href="#" data-p="contact" class="">Contact</a></nav>
+<button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></header>
+<div class="mmenu" id="mmenu"><a href="#" data-p="home" class="on">Home</a><a href="#" data-p="packages" class="">Packages</a><a href="#" data-p="about" class="">About</a><a href="#" data-p="gallery" class="">Gallery</a><a href="#" data-p="why" class="">Why Us</a><a href="#" data-p="faq" class="">FAQ</a><a href="#" data-p="contact" class="">Contact</a></div>
 
-<section class="page on" id="home"><div class="hero"><div>
-<div class="eyebrow">Umrah & Hajj Services · Karachi</div><h1>Ramadan Umrah 2027, <em>PKR 310,000</em> se Shuru</h1><p class="lead">15 Ramadan se 5 Shawal tak ka mubarak safar, aur 20-day Ramadan & Eid package Flynas direct ke saath (28 Feb – 19 Mar 2027). Affordable Umrah packages — your journey, our responsibility.</p>
-<a class="btn" href="https://wa.me/923352781277">WhatsApp par Booking</a><a class="btn ghost" onclick="go('packages')">Packages Dekhein</a>
-</div><div class="heroimg" style="position:relative"><img src="img/p1.jpg"><div class="chip" style="bottom:22px;left:-14px">Ramadan 2027 · PKR 310,000 se</div></div></div>
-<div class="sec"><h2>Hamari <em>Services</em></h2><div class="grid"><div class="card reveal"><div class="b"><h3>Umrah Packages</h3><p>15, 20 aur 21-day packages har season mein.</p></div></div><div class="card reveal"><div class="b"><h3>Hotels & Ziyarat</h3><p>Makkah-Madinah hotels aur ziyarat included.</p></div></div><div class="card reveal"><div class="b"><h3>Documents Guidance</h3><p>Passport aur documents ki simple checklist.</p></div></div></div></div></section>
+<main class="page on" id="home">
+<div class="hero"><p class="meta">Karachi · Umrah &amp; Travel</p><h1>Ramadan Umrah, Haram ke <em>Qareeb</em></h1><p>Ramadan Umrah 2027 PKR 310,000 se start — 15 Ramadan to 5 Shawal. Flynas direct options bhi available.</p>
+<a class="btn" href="https://wa.me/923352781277">WhatsApp Booking</a><a class="btn ghost" href="#" data-p="packages">Packages Dekhein</a></div>
+<section><h2>Featured <em>Packages</em></h2><p class="sub">Dates, flights aur ziyarat ke saath — jo package pasand aaye, WhatsApp par ek tap mein details mangwayein.</p><div class="grid"><div class="card"><img src="img/p1.jpg" alt="Ramadan Umrah 2027"><div class="b"><p class="meta">15 Ramadan – 5 Shawal · PKR 310,000 se</p><h3>Ramadan Umrah 2027</h3><p>Ramadan ke aakhri ashre aur Eid Haramain mein. Limited seats, booking pehle confirm karein.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%20Ramadan%20Umrah%202027%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p2.jpg" alt="20-Day Ramadan & Eid"><div class="b"><p class="meta">28 Feb – 19 Mar 2027 · Flynas direct</p><h3>20-Day Ramadan & Eid</h3><p>Direct flight, Ramadan aur Eid dono Haramain mein guzarein — family package options available.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%2020-Day%20Ramadan%20&%20Eid%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p3.jpg" alt="21-Day Golden Umrah"><div class="b"><p class="meta">Departure 17 Feb 2027</p><h3>21-Day Golden Umrah</h3><p>Golden package — behtar hotels, sukoon bhara schedule, ziyarat aur mukammal guidance ke saath.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%2021-Day%20Golden%20Umrah%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p1.jpg" alt="Custom Family Umrah"><div class="b"><p class="meta">Apni dates, apna budget</p><h3>Custom Family Umrah</h3><p>Sharing se double tak, hotel distance apki marzi — WhatsApp par apna plan banwayein.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%20Custom%20Family%20Umrah%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div></div></section>
+<section><div class="stats"><div class="stat"><b>21 Days</b>Rajab / Golden packages</div><div class="stat"><b>Direct</b>Saudia &amp; Flynas flights</div><div class="stat"><b>Ziyarat</b>Makkah · Madinah · Taif</div><div class="stat"><b>WhatsApp</b>0335 2781277</div></div></section>
+<section><div class="split"><img src="img/p2.jpg" alt="Dream Travel & Tourism"><div><h2>Safar sirf booking nahi, <em>amanat</em> hai</h2><p class="sub">Umrah zindagi ka sab se khaas safar hai. Hum har musafir ko ghar se Haram tak har step par guide karte hain — visa, flight, hotel, ziyarat, sab ek hi jagah, saaf details ke saath.</p>
+<ul class="tick"><li>Package ki har detail pehle, koi hidden charges nahi</li><li>Hotel ka naam aur Haram se fasla booking se pehle</li><li>Family aur buzurgon ke liye khaas sahulat</li><li>WhatsApp par har waqt jawab</li></ul></div></div></section>
+<section><h2>Booking <em>kaise hoti hai?</em></h2><div class="steps">
+<div class="step"><b>01</b><h3>Package chunein</h3><p>Dates aur sharing type select karein, ya WhatsApp par apna plan batayein.</p></div>
+<div class="step"><b>02</b><h3>Documents bhejein</h3><p>Passport aur tasaveer WhatsApp par — visa process hum sambhalte hain.</p></div>
+<div class="step"><b>03</b><h3>Confirm karein</h3><p>Advance ke saath seat aur hotel confirm, receipt foran.</p></div>
+<div class="step"><b>04</b><h3>Safar karein</h3><p>Flight se ziyarat tak group guidance — aap sirf ibadat par tawajjo dein.</p></div></div></section>
+</main>
 
-<section class="page" id="packages"><div class="sec" style="padding-top:130px"><div class="eyebrow">Umrah Packages</div><h2>Packages, Dates aur <em>Booking</em> — Ek Hi Jagah</h2><p class="lead">Har package ki details saaf likhi hain. Pasand aaye to seedha WhatsApp par booking confirm karein.</p><div class="grid"><div class="card reveal"><img src="img/p1.jpg"><div class="b"><h3>Ramadan Umrah 2027</h3><div class="price">PKR 310,000 se · 15 Ramadan – 5 Shawal</div><p>Ramadan ke mubarak din Makkah aur Madinah mein. Seats limited hain, booking WhatsApp par confirm karein.</p><br><a class="btn" href="https://wa.me/923352781277?text=Assalam-o-Alaikum,%20mujhe%20Ramadan%20Umrah%202027%20ki%20details%20chahiyein">WhatsApp Booking</a></div></div><div class="card reveal"><img src="img/p2.jpg"><div class="b"><h3>20-Day Ramadan & Eid</h3><div class="price">28 Feb – 19 Mar 2027 · Flynas Direct</div><p>Ek Eid Makkah mein, ek Eid Madinah mein — direct flight ke saath pur-sukoon safar.</p><br><a class="btn" href="https://wa.me/923352781277?text=Assalam-o-Alaikum,%20mujhe%2020-Day%20Ramadan%20&%20Eid%20ki%20details%20chahiyein">WhatsApp Booking</a></div></div><div class="card reveal"><img src="img/p3.jpg"><div class="b"><h3>21-Day Golden Umrah</h3><div class="price">Departure 17 Feb 2027</div><p>Golden Umrah package — hotels, ziyarat aur transport included. Details WhatsApp par lein.</p><br><a class="btn" href="https://wa.me/923352781277?text=Assalam-o-Alaikum,%20mujhe%2021-Day%20Golden%20Umrah%20ki%20details%20chahiyein">WhatsApp Booking</a></div></div></div></div></section>
+<main class="page" id="packages"><section><h2>Umrah <em>Packages</em></h2><p class="sub">Har package ki dates aur details neeche hain. Prices aur seats waqt ke saath badalti hain — latest rate WhatsApp par confirm karein.</p><div class="grid"><div class="card"><img src="img/p1.jpg" alt="Ramadan Umrah 2027"><div class="b"><p class="meta">15 Ramadan – 5 Shawal · PKR 310,000 se</p><h3>Ramadan Umrah 2027</h3><p>Ramadan ke aakhri ashre aur Eid Haramain mein. Limited seats, booking pehle confirm karein.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%20Ramadan%20Umrah%202027%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p2.jpg" alt="20-Day Ramadan & Eid"><div class="b"><p class="meta">28 Feb – 19 Mar 2027 · Flynas direct</p><h3>20-Day Ramadan & Eid</h3><p>Direct flight, Ramadan aur Eid dono Haramain mein guzarein — family package options available.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%2020-Day%20Ramadan%20&%20Eid%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p3.jpg" alt="21-Day Golden Umrah"><div class="b"><p class="meta">Departure 17 Feb 2027</p><h3>21-Day Golden Umrah</h3><p>Golden package — behtar hotels, sukoon bhara schedule, ziyarat aur mukammal guidance ke saath.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%2021-Day%20Golden%20Umrah%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div><div class="card"><img src="img/p1.jpg" alt="Custom Family Umrah"><div class="b"><p class="meta">Apni dates, apna budget</p><h3>Custom Family Umrah</h3><p>Sharing se double tak, hotel distance apki marzi — WhatsApp par apna plan banwayein.</p><a class="btn" href="https://wa.me/923352781277?text=Assalamualaikum,%20Custom%20Family%20Umrah%20ki%20details%20chahiye">WhatsApp par poochein</a></div></div></div></section>
+<section><h2>Package mein <em>kya shamil hai?</em></h2><div class="split"><div><ul class="tick"><li>Umrah visa processing</li><li>Return flight (package ke mutabiq airline)</li><li>Makkah aur Madinah hotel stay</li><li>Ziyarat — Makkah, Madinah (aur select packages mein Taif)</li><li>Group guidance aur WhatsApp support</li></ul></div>
+<div><ul class="tick"><li>Sharing / Quad / Triple / Double — har budget ke options</li><li>Family rooms available</li><li>Hotel distance pehle confirm</li><li>Advance booking par seats lock</li></ul></div></div></section></main>
 
-<section class="page" id="about"><div class="sec" style="padding-top:130px"><div class="eyebrow">About Us</div><h2>Dream Travel & Tourism</h2><p class="lead" style="max-width:760px">Dream Travel & Tourism Karachi (RJ Mall, Gulistan-e-Johar) se affordable Umrah aur Hajj packages deta hai. 15-day packages mein 9 din Makkah aur 6 din Madinah, hotels aur ziyarat dono shehron mein included. Your journey, our responsibility.</p><div class="grid"><div class="card reveal"><img src="img/p2.jpg"></div><div class="card reveal"><img src="img/p3.jpg"></div></div></div></section>
+<main class="page" id="about"><section><div class="split"><img src="img/p3.jpg" alt="About Dream Travel & Tourism"><div><h2>Dream Travel & Tourism — <em>Karachi</em></h2>
+<p class="sub">Hum Karachi se Umrah aur travel services dete hain. Hamara kaam sirf ticket bechna nahi — musafir ko sukoon se Haramain tak pohonchana aur wapas lana hai.</p>
+<p class="sub">Office: RJ Mall, Gulistan-e-Johar, Karachi. Instagram par hamare latest packages dekhein: @dream_travel_tourism. Sawal ho to WhatsApp 0335 2781277 par message karein, jawab milega.</p>
+<ul class="tick"><li>Saaf pricing, likhi hui details</li><li>Families aur groups ka tajurba</li><li>Har package mein ziyarat guidance</li></ul></div></div></section></main>
 
-<section class="page" id="contact"><div class="sec" style="padding-top:130px;max-width:720px"><div class="eyebrow">Contact</div><h2>Apna Safar <em>Book</em> Karein</h2>
-<p class="lead">RJ Mall, Gulistan-e-Johar, Karachi<br>WhatsApp: 0335 2781277</p>
-<input placeholder="Aapka naam"><input placeholder="Kitne afraad? (adults / bachay)"><textarea rows="4" placeholder="Kaunsa package aur kab jana hai?"></textarea>
-<a class="btn" href="https://wa.me/923352781277">WhatsApp par Bhejein</a></div></section>
+<main class="page" id="gallery"><section><h2>Gallery</h2><p class="sub">Hamare packages aur safar ki jhalkiyan — mazeed tasaveer Instagram @dream_travel_tourism par.</p>
+<div class="gal"><img src="img/p1.jpg"><img src="img/p2.jpg"><img src="img/p3.jpg"><img src="img/p1.jpg"><img src="img/p2.jpg"><img src="img/p3.jpg"></div></section></main>
 
-<footer><div><b>Dream Travel & Tourism</b><br>RJ Mall, Gulistan-e-Johar, Karachi</div><div>WhatsApp: 0335 2781277</div></footer>
-<a class="wafloat" href="https://wa.me/923352781277">WhatsApp</a>
+<main class="page" id="why"><section><h2>Families humein <em>kyun chunti hain?</em></h2><div class="grid">
+<div class="step"><b>✓</b><h3>Saaf details</h3><p>Dates, hotel, fasla, sharing — sab booking se pehle likh kar. Baad mein koi surprise nahi.</p></div>
+<div class="step"><b>✓</b><h3>Buzurgon ka khayal</h3><p>Qareeb hotels aur group coordination, taake walidain ko paidal zyada na chalna pare.</p></div>
+<div class="step"><b>✓</b><h3>Har waqt rabta</h3><p>WhatsApp par sawal ka jawab — booking se pehle bhi, safar ke dauran bhi.</p></div>
+<div class="step"><b>✓</b><h3>Har budget</h3><p>Sharing se double tak options, taake har family apne budget mein Umrah kar sake.</p></div>
+<div class="step"><b>✓</b><h3>Ziyarat included</h3><p>Makkah aur Madinah ki ziyarat select packages mein shamil, guide ke saath.</p></div>
+<div class="step"><b>✓</b><h3>Office visit</h3><p>RJ Mall, Gulistan-e-Johar, Karachi — aa kar baith kar plan banayein, chai hamari taraf se.</p></div></div></section></main>
+
+<main class="page" id="faq"><section><h2>Aksar <em>sawal</em></h2><details><summary>Umrah visa kitne din mein milta hai?</summary><p>Aam tor par visa process kuch working days leta hai. Booking ke waqt hum aapko exact timeline aur documents ki list WhatsApp par bhej dete hain.</p></details><details><summary>Package mein kya kya shamil hota hai?</summary><p>Package ke hisaab se visa, flight, hotel aur ziyarat shamil hoti hai. Har package ki mukammal details booking se pehle saaf likh kar di jati hain — koi hidden charges nahi.</p></details><details><summary>Sharing, quad, triple, double ka matlab?</summary><p>Sharing mein room dusre musafiron ke saath share hota hai (sab se sasta), quad mein 4, triple mein 3 aur double mein 2 afraad ek room mein rehte hain. Family ke liye double/triple zyada sukoon deta hai.</p></details><details><summary>Hotel Haram se kitna door hota hai?</summary><p>Har package mein hotel ka naam aur Haram se fasla pehle bataya jata hai. Qareeb hotel chahiye to booking ke waqt bata dein, options de diye jayenge.</p></details><details><summary>Payment kaise karni hai?</summary><p>Booking confirm karne ke liye advance, baqi safar se pehle. Payment details aur receipt WhatsApp aur office dono par milti hai.</p></details><details><summary>Bachon aur buzurgon ke liye kya sahulat hai?</summary><p>Family packages mein qareeb hotels, group coordination aur har step par guidance di jati hai taake buzurgon aur bachon ko takleef na ho.</p></details></section></main>
+
+<main class="page" id="contact"><section><h2>Enquiry <em>bhejein</em></h2><p class="sub">Form bharein, WhatsApp par seedha hamare paas message jayega. Ya direct call/WhatsApp karein: 0335 2781277.</p>
+<form id="enq"><label>Naam<input required id="f-name" placeholder="Apna naam"></label>
+<label>Phone / WhatsApp<input required id="f-phone" placeholder="03xx xxxxxxx"></label>
+<label>Package<select id="f-pkg"><option>Ramadan Umrah 2027</option><option>20-Day Ramadan & Eid</option><option>21-Day Golden Umrah</option><option>Custom Family Umrah</option><option>Custom plan</option></select></label>
+<label>Kitne afraad?<input id="f-num" type="number" min="1" value="2"></label>
+<label>Message<textarea id="f-msg" rows="3" placeholder="Dates ya koi sawal..."></textarea></label>
+<button class="btn" type="submit">WhatsApp par bhejein</button></form>
+<p class="sub" style="margin-top:22px">Office: RJ Mall, Gulistan-e-Johar, Karachi<br>WhatsApp: 0335 2781277<br>Instagram: @dream_travel_tourism</p></section></main>
+
+<footer><div><h3>Dream Travel & Tourism</h3><p>Ramadan Umrah, Haram ke Qareeb</p><p>RJ Mall, Gulistan-e-Johar, Karachi</p></div>
+<div><h3>Pages</h3><a href="#" data-p="home" class="on">Home</a><a href="#" data-p="packages" class="">Packages</a><a href="#" data-p="about" class="">About</a><a href="#" data-p="gallery" class="">Gallery</a><a href="#" data-p="why" class="">Why Us</a><a href="#" data-p="faq" class="">FAQ</a><a href="#" data-p="contact" class="">Contact</a></div>
+<div><h3>Packages</h3><a href="#" data-p="packages">Ramadan Umrah 2027</a><a href="#" data-p="packages">20-Day Ramadan & Eid</a><a href="#" data-p="packages">21-Day Golden Umrah</a><a href="#" data-p="packages">Custom Family Umrah</a></div>
+<div><h3>Rabta</h3><a href="https://wa.me/923352781277">WhatsApp 0335 2781277</a><a href="#" data-p="contact">Enquiry Form</a><p>Instagram @dream_travel_tourism</p></div>
+<p style="grid-column:1/-1;opacity:.7">© Dream Travel & Tourism · Umrah packages Karachi · Prices aur dates availability ke mutabiq confirm hoti hain.</p></footer>
+<a class="wa" href="https://wa.me/923352781277">WhatsApp karein</a>
 <script>
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==p));document.querySelectorAll('nav.desktop a').forEach(a=>a.classList.toggle('on',a.dataset.p==p));closeM();window.scrollTo({top:0,behavior:'smooth'});obs()}
-function closeM(){document.getElementById('mm').classList.remove('open');document.getElementById('bg').classList.remove('x')}
-function togM(){document.getElementById('mm').classList.toggle('open');document.getElementById('bg').classList.toggle('x')}
-function obs(){let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
-obs();
-let hi=document.querySelector('.heroimg');if(hi){hi.addEventListener('mousemove',e=>{let r=hi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hi.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});hi.addEventListener('mouseleave',()=>hi.style.transform='')}
-window.addEventListener('scroll',()=>{document.querySelector('.orb').style.transform=`translateY(${scrollY*.25}px)`});
+const pages=document.querySelectorAll('.page'),burger=document.getElementById('burger'),mm=document.getElementById('mmenu');
+function go(id){pages.forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===id));mm.classList.remove('open');burger.classList.remove('x');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.p)}));
+burger.addEventListener('click',()=>{mm.classList.toggle('open');burger.classList.toggle('x')});
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();const t=`Assalamualaikum, main ${document.getElementById('f-name').value} (${document.getElementById('f-phone').value}). Package: ${document.getElementById('f-pkg').value}, afraad: ${document.getElementById('f-num').value}. ${document.getElementById('f-msg').value}`;window.open('https://wa.me/923352781277?text='+encodeURIComponent(t),'_blank')});
 </script></body></html>
