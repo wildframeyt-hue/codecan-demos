@@ -74,7 +74,7 @@ nav.desktop a.active{color:var(--gold2)}
 
 /* ---------- Hero ---------- */
 .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--emerald)}
-.hero-bg{position:absolute;inset:-8% 0;background:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1900&q=80') center/cover;will-change:transform}
+.hero-bg{position:absolute;inset:-8% 0;background:url('img/p7.jpg') center/cover;will-change:transform}
 .hero::after{content:'';position:absolute;width:720px;height:720px;border-radius:50%;right:-220px;top:-280px;background:radial-gradient(circle,rgba(201,163,92,.30),transparent 65%);z-index:1;pointer-events:none}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,35,29,.55) 0%,rgba(6,35,29,.25) 40%,rgba(6,35,29,.92) 100%),
   linear-gradient(90deg,rgba(6,35,29,.75),transparent 65%)}
@@ -273,6 +273,42 @@ footer ul a:hover{color:var(--gold2)}
   .banner{margin:0 16px}
   section{padding-left:20px;padding-right:20px}
 }
+
+/* ===== Dec 18 full-website upgrade ===== */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.why-card{background:#fff;border:1px solid #e7dcc0;border-radius:22px;padding:2rem;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.why-card:hover{box-shadow:0 28px 54px rgba(0,0,0,.16)}
+.why-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(140deg,var(--gold2,#e8c97a),var(--gold,#c9a24b));margin-bottom:1.1rem}
+.why-card h3{font-size:1.3rem;margin-bottom:.55rem}
+.why-card p{color:var(--muted);font-size:.95rem}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.g-item{position:relative;border-radius:22px;overflow:hidden;min-height:300px;transform-style:preserve-3d;will-change:transform;transition:box-shadow .35s;background:linear-gradient(160deg,#33405e,#101a30)}
+.g-item:hover{box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.g-item:hover img{transform:scale(1.09)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.4rem 1.25rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));z-index:2}
+.g-item figcaption b{display:block;font-size:1.18rem}
+.g-item figcaption span{font-size:.86rem;color:rgba(255,255,255,.85)}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:1rem}
+.faq-item{background:#fff;border:1px solid #e7dcc0;border-radius:18px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;background:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.02rem;padding:1.25rem 1.5rem;color:inherit}
+.faq-x{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold2,#e8c97a),var(--gold,#c9a24b));font-size:1.25rem;transition:transform .4s}
+.faq-item.open .faq-x{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 1.5rem 1.4rem;color:var(--muted)}
+.svc-link{display:inline-flex;gap:.4rem;margin-top:1.15rem;font-weight:800;color:var(--gold,#c9a24b)}
+.svc-link:hover{text-decoration:underline}
+@media(max-width:900px){.why-grid,.g-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.why-grid,.g-grid{grid-template-columns:1fr}.g-item{min-height:250px}}
+
+.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.mobile-menu.open a.mm-link:nth-child(5){animation-delay:.58s}
+.mobile-menu.open a.mm-link:nth-child(6){animation-delay:.68s}
+.mobile-menu.open .mm-cta{animation-delay:.8s}
+.mobile-menu a.mm-link{font-size:clamp(28px,7.5vw,40px);padding:7px 0}
+.why-card h3{font-family:'Fraunces',serif}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -288,7 +324,9 @@ footer ul a:hover{color:var(--gold2)}
   <nav class="desktop">
     <a data-nav="home" class="active" onclick="showPage('home')">Home</a>
     <a data-nav="countries" onclick="showPage('countries')">Countries</a>
+    <a data-nav="gallery" onclick="showPage('gallery')">Gallery</a>
     <a data-nav="about" onclick="showPage('about')">About</a>
+    <a data-nav="faq" onclick="showPage('faq')">FAQ</a>
     <a data-nav="contact" onclick="showPage('contact')">Contact</a>
     <a class="nav-cta" href="https://wa.me/923136440441?text=Assalamualaikum!%20I%20want%20a%20free%20study%20abroad%20assessment." target="_blank" rel="noopener">Free Assessment</a>
   </nav>
@@ -300,8 +338,10 @@ footer ul a:hover{color:var(--gold2)}
 <div class="mobile-menu" id="mobileMenu">
   <a class="mm-link" onclick="showPage('home')">Home <small>01</small></a>
   <a class="mm-link" onclick="showPage('countries')">Countries <small>02</small></a>
-  <a class="mm-link" onclick="showPage('about')">About <small>03</small></a>
-  <a class="mm-link" onclick="showPage('contact')">Contact <small>04</small></a>
+  <a class="mm-link" onclick="showPage('gallery')">Gallery <small>03</small></a>
+  <a class="mm-link" onclick="showPage('about')">About <small>04</small></a>
+  <a class="mm-link" onclick="showPage('faq')">FAQ <small>05</small></a>
+  <a class="mm-link" onclick="showPage('contact')">Contact <small>06</small></a>
   <div class="mm-cta">
     <a class="btn btn-gold" href="https://wa.me/923136440441?text=Assalamualaikum!%20I%20want%20a%20free%20study%20abroad%20assessment." target="_blank" rel="noopener">💬 Book Free Assessment</a>
   </div>
@@ -334,7 +374,7 @@ footer ul a:hover{color:var(--gold2)}
   <section>
     <div class="wrap split">
       <div class="split-img reveal">
-        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" alt="Graduates celebrating">
+        <img src="img/p6.jpg" alt="Students working together">
         <div class="badge-card">
           <b>1-to-1 Consultation</b>
           <p>Your goals, your budget, your timeline — a plan built around you, not a template.</p>
@@ -364,25 +404,25 @@ footer ul a:hover{color:var(--gold2)}
       </div>
       <div class="dest-grid">
         <div class="dest-card reveal" onclick="showPage('countries')">
-          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80" alt="London, United Kingdom">
+          <img src="img/p3.jpg" alt="London, United Kingdom">
           <div class="dc-body"><span class="dc-num">01 — UNITED KINGDOM</span><h3>United Kingdom</h3>
           <p>Historic universities, one-year master's degrees and a huge choice of cities.</p>
           <span class="dc-link">Explore →</span></div>
         </div>
         <div class="dest-card reveal d1" onclick="showPage('countries')">
-          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80" alt="University campus in the USA">
+          <img src="img/p8.jpg" alt="University campus in the USA">
           <div class="dc-body"><span class="dc-num">02 — UNITED STATES</span><h3>USA</h3>
           <p>The widest range of universities and programmes, with generous scholarship options.</p>
           <span class="dc-link">Explore →</span></div>
         </div>
         <div class="dest-card reveal d2" onclick="showPage('countries')">
-          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=900&q=80" alt="European city street">
+          <img src="img/p1.jpg" alt="European city street">
           <div class="dc-body"><span class="dc-num">03 — EUROPE</span><h3>Europe</h3>
           <p>Affordable tuition, English-taught programmes and a rich student life.</p>
           <span class="dc-link">Explore →</span></div>
         </div>
         <div class="dest-card reveal d3" onclick="showPage('countries')">
-          <img src="https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?auto=format&fit=crop&w=900&q=80" alt="Ireland">
+          <img src="img/p9.jpg" alt="Ireland">
           <div class="dc-body"><span class="dc-num">04 — IRELAND</span><h3>Ireland</h3>
           <p>English-speaking, welcoming, and home to fast-growing tech and pharma sectors.</p>
           <span class="dc-link">Explore →</span></div>
@@ -399,18 +439,18 @@ footer ul a:hover{color:var(--gold2)}
         <p class="lead">From your first question to your first day on campus, ReachFuture stays in your corner.</p>
       </div>
       <div class="svc-grid">
-        <div class="svc reveal"><div class="ic">🧭</div><h3>1-to-1 Consultation</h3><p>A personal session to understand your grades, goals and budget — and build a realistic study-abroad plan around them.</p></div>
-        <div class="svc reveal d1"><div class="ic">🎓</div><h3>Course &amp; University Selection</h3><p>Shortlisting programmes in the UK, USA, Europe and Ireland that match your profile and career direction.</p></div>
-        <div class="svc reveal d2"><div class="ic">🏆</div><h3>Scholarship Guidance</h3><p>We help you find and apply for scholarships and funding options you may be eligible for, so cost doesn't stop you.</p></div>
-        <div class="svc reveal"><div class="ic">📝</div><h3>Application Support</h3><p>Guidance on documents, statements and deadlines so your application is complete, polished and on time.</p></div>
-        <div class="svc reveal d1"><div class="ic">🛂</div><h3>Visa Guidance</h3><p>Clear, careful preparation for your student visa process — what to prepare, what to expect, and how to present your case.</p></div>
-        <div class="svc reveal d2"><div class="ic">✈️</div><h3>Pre-Departure Briefing</h3><p>Accommodation pointers, packing, banking and settling-in tips so you land confident, not confused.</p></div>
+        <div class="svc reveal"><div class="ic">🧭</div><h3>1-to-1 Consultation</h3><p>A personal session to understand your grades, goals and budget — and build a realistic study-abroad plan around them.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%201-to-1%20Consultation%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
+        <div class="svc reveal d1"><div class="ic">🎓</div><h3>Course &amp; University Selection</h3><p>Shortlisting programmes in the UK, USA, Europe and Ireland that match your profile and career direction.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%20Course%20and%20University%20Selection%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
+        <div class="svc reveal d2"><div class="ic">🏆</div><h3>Scholarship Guidance</h3><p>We help you find and apply for scholarships and funding options you may be eligible for, so cost doesn't stop you.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%20Scholarship%20Guidance%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
+        <div class="svc reveal"><div class="ic">📝</div><h3>Application Support</h3><p>Guidance on documents, statements and deadlines so your application is complete, polished and on time.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%20Application%20Support%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
+        <div class="svc reveal d1"><div class="ic">🛂</div><h3>Visa Guidance</h3><p>Clear, careful preparation for your student visa process — what to prepare, what to expect, and how to present your case.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%20Visa%20Guidance%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
+        <div class="svc reveal d2"><div class="ic">✈️</div><h3>Pre-Departure Briefing</h3><p>Accommodation pointers, packing, banking and settling-in tips so you land confident, not confused.</p><a class="svc-link" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20know%20about%20Pre-Departure%20Briefing%20at%20ReachFuture." target="_blank" rel="noopener">💬 Ask on WhatsApp →</a>
       </div>
     </div>
   </section>
 
   <div class="banner reveal">
-    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1800&q=80" alt="University library">
+    <img src="img/p4.jpg" alt="University library">
     <div class="banner-inner">
       <span class="eyebrow">Scholarships</span>
       <h2>Don't let cost <em>close the door.</em></h2>
@@ -434,6 +474,18 @@ footer ul a:hover{color:var(--gold2)}
     </div>
   </section>
 
+<section><div class="wrap">
+  <div class="sec-head center reveal"><span class="eyebrow dark">Why Us</span>
+  <h2>Why students choose <em>ReachFuture</em></h2>
+  <p class="lead">No invented success stories — just how we work, so you and your parents can judge us before trusting us.</p></div>
+  <div class="why-grid"><article class="why-card tilt reveal"><div class="why-ic">🧭</div><h3>1-to-1, never a template</h3><p>Your grades, budget and ambitions shape your plan — we sit with you personally instead of pushing a ready-made package.</p></article>
+<article class="why-card tilt reveal d1"><div class="why-ic">🎓</div><h3>Four focused destinations</h3><p>UK, USA, Europe and Ireland. Specialising means we know how each route, intake and application really works.</p></article>
+<article class="why-card tilt reveal d2"><div class="why-ic">🏆</div><h3>Scholarships in every plan</h3><p>Funding guidance is built into your assessment, so you do not miss scholarships you may qualify for.</p></article>
+<article class="why-card tilt reveal"><div class="why-ic">🪟</div><h3>Honest about fit</h3><p>If a country or course does not suit your profile or budget, we say so — and show you what does.</p></article>
+<article class="why-card tilt reveal d1"><div class="why-ic">📝</div><h3>Step-by-step support</h3><p>Shortlisting, documents, statements, deadlines and visa preparation — guided at every stage, nothing left vague.</p></article>
+<article class="why-card tilt reveal d2"><div class="why-ic">✈️</div><h3>Until you land</h3><p>Pre-departure briefing on accommodation, banking and settling in, so you arrive confident, not confused.</p></article></div>
+</div></section>
+
   <section class="cta-sec">
     <div class="wrap reveal">
       <span class="eyebrow dark" style="justify-content:center">Start Today</span>
@@ -455,7 +507,7 @@ footer ul a:hover{color:var(--gold2)}
   <section style="padding-top:30px"><div class="wrap">
     <div class="country-row reveal">
       <div class="cr-img"><span class="cr-tag">United Kingdom</span>
-        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="London"></div>
+        <img src="img/p3.jpg" alt="London"></div>
       <div>
         <span class="eyebrow dark">01 — United Kingdom</span>
         <h3>Tradition, speed &amp; <em>global recognition</em></h3>
@@ -468,7 +520,7 @@ footer ul a:hover{color:var(--gold2)}
 
     <div class="country-row flip reveal">
       <div class="cr-img"><span class="cr-tag">United States</span>
-        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" alt="US university campus"></div>
+        <img src="img/p8.jpg" alt="US university campus"></div>
       <div>
         <span class="eyebrow dark">02 — United States</span>
         <h3>Endless choice, <em>serious scholarships</em></h3>
@@ -481,7 +533,7 @@ footer ul a:hover{color:var(--gold2)}
 
     <div class="country-row reveal">
       <div class="cr-img"><span class="cr-tag">Europe</span>
-        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80" alt="Europe"></div>
+        <img src="img/p1.jpg" alt="Europe"></div>
       <div>
         <span class="eyebrow dark">03 — Europe</span>
         <h3>Quality education, <em>gentler costs</em></h3>
@@ -494,7 +546,7 @@ footer ul a:hover{color:var(--gold2)}
 
     <div class="country-row flip reveal">
       <div class="cr-img"><span class="cr-tag">Ireland</span>
-        <img src="https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?auto=format&fit=crop&w=1200&q=80" alt="Ireland"></div>
+        <img src="img/p9.jpg" alt="Ireland"></div>
       <div>
         <span class="eyebrow dark">04 — Ireland</span>
         <h3>Friendly, English-speaking, <em>career-focused</em></h3>
@@ -535,7 +587,7 @@ footer ul a:hover{color:var(--gold2)}
       <a class="btn btn-dark" href="https://wa.me/923136440441?text=Assalamualaikum!%20I%20want%20a%20free%20study%20abroad%20assessment." target="_blank" rel="noopener">Talk to Us →</a>
     </div>
     <div class="split-img reveal d1">
-      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Students studying together">
+      <img src="img/p5.jpg" alt="Students studying together">
       <div class="badge-card"><b>@reach.future</b><p>Follow us on Instagram for study-abroad tips, deadlines and scholarship updates.</p></div>
     </div>
   </div></section>
@@ -554,9 +606,9 @@ footer ul a:hover{color:var(--gold2)}
 
   <section style="padding-top:0"><div class="wrap">
     <div class="gallery reveal">
-      <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80" alt="Library">
-      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80" alt="University building">
-      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Graduation day">
+      <img src="img/p2.jpg" alt="Library">
+      <img src="img/p7.jpg" alt="University building">
+      <img src="img/p6.jpg" alt="Students on campus">
     </div>
   </div></section>
 
@@ -601,6 +653,50 @@ footer ul a:hover{color:var(--gold2)}
   </div></section>
 </main>
 
+<!-- ================= GALLERY ================= -->
+<main class="page" id="page-gallery">
+  <div class="page-hero"><div class="wrap">
+    <span class="eyebrow">Gallery</span>
+    <h1>Where your <em>future</em> could be.</h1>
+    <p>The UK, USA, Europe and Ireland — the destinations we guide you to, from first assessment to your first day on campus.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow dark">Destinations</span>
+    <h2>Four destinations, <em>up close</em></h2>
+    <p class="lead">Each country offers something different in cost, courses and lifestyle. Ask us which one fits your profile.</p></div>
+    <div class="g-grid"><figure class="g-item tilt reveal"><img src="img/p3.jpg" alt="London, United Kingdom" loading="lazy"><figcaption><b>London, United Kingdom</b><span>Historic universities, one-year master's</span></figcaption></figure>
+<figure class="g-item tilt reveal d1"><img src="img/p8.jpg" alt="Campus Life, USA" loading="lazy"><figcaption><b>Campus Life, USA</b><span>The widest choice of universities</span></figcaption></figure>
+<figure class="g-item tilt reveal d2"><img src="img/p1.jpg" alt="Study in Europe" loading="lazy"><figcaption><b>Study in Europe</b><span>Affordable tuition, English-taught programmes</span></figcaption></figure>
+<figure class="g-item tilt reveal"><img src="img/p9.jpg" alt="Ireland" loading="lazy"><figcaption><b>Ireland</b><span>English-speaking, tech &amp; pharma hub</span></figcaption></figure>
+<figure class="g-item tilt reveal d1"><img src="img/p6.jpg" alt="Student Success" loading="lazy"><figcaption><b>Student Success</b><span>Working towards your degree, step by step</span></figcaption></figure>
+<figure class="g-item tilt reveal d2"><img src="img/p4.jpg" alt="University Libraries" loading="lazy"><figcaption><b>University Libraries</b><span>World-class learning spaces</span></figcaption></figure>
+<figure class="g-item tilt reveal"><img src="img/p5.jpg" alt="Student Community" loading="lazy"><figcaption><b>Student Community</b><span>Friends from every corner of the world</span></figcaption></figure>
+<figure class="g-item tilt reveal d1"><img src="img/p2.jpg" alt="Research &amp; Study" loading="lazy"><figcaption><b>Research &amp; Study</b><span>Facilities that support your ambitions</span></figcaption></figure></div>
+    <div style="text-align:center;margin-top:44px"><a class="btn btn-gold" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20a%20free%20study%20abroad%20assessment." target="_blank" rel="noopener">💬 Plan My Route on WhatsApp</a></div>
+  </div></section>
+</main>
+
+<!-- ================= FAQ ================= -->
+<main class="page" id="page-faq">
+  <div class="page-hero"><div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h1>Questions, <em>answered honestly.</em></h1>
+    <p>The things students and parents ask us most — before they commit to anything.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow dark">Frequently Asked Questions</span>
+    <h2>Before you <em>apply</em></h2></div>
+    <div class="faq-list"><div class="faq-item reveal"><button class="faq-q" type="button">Which countries does ReachFuture cover?<span class="faq-x">+</span></button><div class="faq-a"><p>The UK, USA, Europe and Ireland. In your free assessment we compare these honestly against your grades, budget and career goals, so you choose the route that genuinely fits.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" type="button">Is the first assessment really free?<span class="faq-x">+</span></button><div class="faq-a"><p>Yes. Message us on WhatsApp with your education background and preferred country, and we will outline your realistic options — no pressure and no obligation to proceed.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" type="button">Can you help me get a scholarship?<span class="faq-x">+</span></button><div class="faq-a"><p>Scholarship guidance is part of every plan. We look at funding options in your chosen country that match your profile and help you apply properly and on time. The final decision always rests with the university or funding body.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" type="button">I don't know which country or course to choose. Where do I start?<span class="faq-x">+</span></button><div class="faq-a"><p>That is exactly what the 1-to-1 consultation is for. We understand your background and ambitions first, then shortlist countries, courses and universities that fit — instead of pushing whatever is easiest to sell.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" type="button">What support do I get after applying?<span class="faq-x">+</span></button><div class="faq-a"><p>Application and documentation guidance, student visa preparation, and a pre-departure briefing covering accommodation pointers, banking and settling in — support continues until you are on campus.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" type="button">How do I book my free assessment?<span class="faq-x">+</span></button><div class="faq-a"><p>Tap any WhatsApp button on this site or fill the form on the Contact page. Tell us where you want to study, and we will reply on WhatsApp.</p></div></div></div>
+    <div style="text-align:center;margin-top:44px"><p class="lead" style="margin-bottom:18px">Still have a question about your own case?</p>
+    <a class="btn btn-gold" href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20have%20a%20question%20about%20studying%20abroad." target="_blank" rel="noopener">💬 Ask on WhatsApp — Free</a></div>
+  </div></section>
+</main>
+
 <footer>
   <div class="foot-grid">
     <div>
@@ -616,8 +712,19 @@ footer ul a:hover{color:var(--gold2)}
       <ul>
         <li><a onclick="showPage('home')">Home</a></li>
         <li><a onclick="showPage('countries')">Countries &amp; Services</a></li>
+        <li><a onclick="showPage('gallery')">Gallery</a></li>
         <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
         <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20study%20in%20the%20UK." target="_blank" rel="noopener">Study in the UK</a></li>
+        <li><a href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20study%20in%20the%20USA." target="_blank" rel="noopener">Study in the USA</a></li>
+        <li><a href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20study%20in%20Europe." target="_blank" rel="noopener">Study in Europe</a></li>
+        <li><a href="https://wa.me/923136440441?text=Assalamualaikum%21%20I%20want%20to%20study%20in%20Ireland." target="_blank" rel="noopener">Study in Ireland</a></li>
       </ul>
     </div>
     <div>
@@ -699,6 +806,29 @@ function sendWhatsApp(ev){
   if(msg) text+=' '+msg;
   window.open('https://wa.me/923136440441?text='+encodeURIComponent(text),'_blank');
 }
+</script>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.parentElement, ans=item.querySelector('.faq-a'), open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';});
+    if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+  });
+});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.tilt').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+}
+(function(){var h=location.hash.replace('#','');
+  if(h && document.getElementById('page-'+h)){
+    if(typeof goTo==='function') goTo(h); else if(typeof showPage==='function') showPage(h);
+  }})();
 </script>
 </body>
 </html>
