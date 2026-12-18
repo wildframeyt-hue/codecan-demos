@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shine Beauty Salon by Tanzila — Makeover, Nails Bar, Hair &amp; Skin — Training Institute in Faisalabad</title>
+<style>:root{--accent:#8a4b2a;--accent2:#e8c39a;--bg:#fdf6ee;--dark:#38220f;--radius:120px 120px 18px 18px}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.2rem;color:var(--accent)}nav .links{display:flex;gap:16px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:6px}
+.burger span{display:block;width:28px;height:3px;background:var(--accent);border-radius:2px;transition:transform .35s ease,opacity .3s ease}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:flex}
+ nav .links{position:absolute;top:100%;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--accent2);padding:0 5vw;max-height:0;overflow:hidden;transition:max-height .45s ease,padding .45s ease}
+ nav .links.open{max-height:520px;padding:12px 5vw 18px}
+ nav .links button{text-align:left;padding:12px 2px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
+ nav .links.open button{opacity:1;transform:none}
+ nav .links.open button:nth-child(1){transition-delay:.05s}nav .links.open button:nth-child(2){transition-delay:.12s}
+ nav .links.open button:nth-child(3){transition-delay:.19s}nav .links.open button:nth-child(4){transition-delay:.26s}
+ nav .links.open button:nth-child(5){transition-delay:.33s}nav .links.open button:nth-child(6){transition-delay:.40s}
+ nav .links.open button:nth-child(7){transition-delay:.47s}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.3rem,7vw,5rem);line-height:1.02;max-width:900px}.hero p{font-size:1.12rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:64px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.3rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.08rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.1rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.why li,.faq div{background:#fff;border-radius:var(--radius);padding:20px 24px;box-shadow:0 12px 32px rgba(0,0,0,.08);margin-bottom:16px;line-height:1.6;list-style:none}
+.faq h3{color:var(--accent);margin-bottom:6px}
+footer{padding:40px 6vw;background:var(--dark);color:#fff}footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:22px}footer a{color:var(--accent2)}footer p{line-height:1.7}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+.enquiry input,.enquiry textarea{width:100%;padding:13px 16px;margin:8px 0 16px;border:1px solid var(--accent2);border-radius:12px;font:inherit;background:var(--bg)}
+</style></head><body>
+<nav><b>Shine Beauty Salon by Tanzila</b><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="links" id="navlinks"><button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="gallery">Gallery</button><button data-page="why">Why Us</button><button data-page="faq">FAQ</button><button data-page="contact">Contact</button></div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Makeover, Nails Bar, Hair &amp; Skin — Training Institute · Faisalabad</p><h1>18 years of makeover, hair &amp; skin expertise in Faisalabad</h1><p>Beauty services only for ladies in Faisalabad — makeover, nails bar, hair and skin expertise with 18 years of experience, plus a training institute. DM on Instagram to book.</p><a class="cta" href="https://instagram.com/shine_by_tanzila_beauty_salon">DM on Instagram</a></div></header>
+<section><h2>Featured</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img2.jpg" alt="Makeover"><div><h3>Makeover</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img3.jpg" alt="Nails Bar"><div><h3>Nails Bar</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img4.jpg" alt="Hair Care"><div><h3>Hair Care</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img5.jpg" alt="Skin Care"><div><h3>Skin Care</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img6.jpg" alt="Training"><div><h3>Training</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article></div><div class="stats"><div><b>1,819</b>Instagram followers</div><div><b>755</b>Posts</div><div><b>18 years</b>Experience</div></div></section>
+<section><h2>Why Shine Beauty Salon by Tanzila</h2><ul class="why"><li class="reveal">18 years of hands-on beauty experience</li><li class="reveal">Ladies-only salon in Faisalabad</li><li class="reveal">Makeover, nails, hair and skin under one roof</li><li class="reveal">Training institute for aspiring beauticians</li></ul></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Beauty services only for ladies in Faisalabad — makeover, nails bar, hair and skin expertise with 18 years of experience, plus a training institute. DM on Instagram to book.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img2.jpg" alt="Makeover &amp; Makeup"><div><h3>Makeover &amp; Makeup</h3><p>Makeover and makeup by a team with 18 years of beauty experience in Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img3.jpg" alt="Nails Bar"><div><h3>Nails Bar</h3><p>A dedicated nails bar inside the salon — part of the Shine beauty experience.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img4.jpg" alt="Hair &amp; Skin Expertise"><div><h3>Hair &amp; Skin Expertise</h3><p>Hair and skin expert services for ladies, from everyday care to event-ready looks.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img5.jpg" alt="Training Institute"><div><h3>Training Institute</h3><p>Shine is also a training institute — learn beauty skills from experienced hands.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img6.jpg" alt="Shine Beauty Salon by Tanzila"><div><h2>About Shine Beauty Salon by Tanzila</h2><p class="lead">Shine Beauty Salon by Tanzila is a ladies-only beauty salon and training institute in Faisalabad, offering makeover, nails bar, hair and skin services backed by 18 years of experience. Bookings and enquiries are handled on Instagram DM.</p><div class="stats"><div><b>1,819</b>Instagram followers</div><div><b>755</b>Posts</div><div><b>18 years</b>Experience</div></div></div></section></div>
+<div class="page" id="page-gallery"><section><h2>Gallery</h2><p class="lead">Highlights from Shine Beauty Salon by Tanzila in Faisalabad — see the latest work on Instagram <a href="https://instagram.com/shine_by_tanzila_beauty_salon">@shine_by_tanzila_beauty_salon</a>.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img2.jpg" alt="Makeover"><div><h3>Makeover</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img3.jpg" alt="Nails Bar"><div><h3>Nails Bar</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img4.jpg" alt="Hair Care"><div><h3>Hair Care</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img5.jpg" alt="Skin Care"><div><h3>Skin Care</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article><article class="card reveal"><img src="images/ig-new-dec18-b-shine-beauty-salon-faisalabad/img6.jpg" alt="Training"><div><h3>Training</h3><p>By Shine Beauty Salon by Tanzila, Faisalabad.</p></div></article></div></section></div>
+<div class="page" id="page-why"><section><h2>Why Us</h2><p class="lead">Shine Beauty Salon by Tanzila is a ladies-only beauty salon and training institute in Faisalabad, offering makeover, nails bar, hair and skin services backed by 18 years of experience. Bookings and enquiries are handled on Instagram DM.</p><br><ul class="why"><li class="reveal">18 years of hands-on beauty experience</li><li class="reveal">Ladies-only salon in Faisalabad</li><li class="reveal">Makeover, nails, hair and skin under one roof</li><li class="reveal">Training institute for aspiring beauticians</li></ul><div class="stats"><div><b>1,819</b>Instagram followers</div><div><b>755</b>Posts</div><div><b>18 years</b>Experience</div></div></section></div>
+<div class="page" id="page-faq"><section><h2>Frequently Asked Questions</h2><div class="faq"><div class="reveal"><h3>How do I book?</h3><p>Send a DM on Instagram @shine_by_tanzila_beauty_salon with the service you want.</p></div><div class="reveal"><h3>Is it ladies only?</h3><p>Yes — beauty services are only for ladies.</p></div><div class="reveal"><h3>Do you offer training?</h3><p>Yes, Shine runs a training institute alongside salon services; DM for details.</p></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; Enquiry</h2><div class="contactbox"><p><b>Shine Beauty Salon by Tanzila</b> — Makeover, Nails Bar, Hair &amp; Skin — Training Institute</p><p>Instagram: <a href="https://instagram.com/shine_by_tanzila_beauty_salon">@shine_by_tanzila_beauty_salon</a></p><p>Location: Faisalabad</p>
+<form class="enquiry" onsubmit="return sendEnquiry(event)"><label>Your name<input id="eq-name" required></label><label>What do you need?<textarea id="eq-msg" rows="3" required></textarea></label><button class="cta" type="submit">Send Enquiry</button></form>
+<p><a class="cta" href="https://instagram.com/shine_by_tanzila_beauty_salon">DM on Instagram</a></p></div></section></div>
+</main>
+<footer><div class="cols"><div><p><b>Shine Beauty Salon by Tanzila</b></p><p>Makeover, Nails Bar, Hair &amp; Skin — Training Institute</p><p>Faisalabad</p></div>
+<div><p>Home · Services · About · Gallery · Why Us · FAQ · Contact</p><p>Instagram: <a href="https://instagram.com/shine_by_tanzila_beauty_salon">@shine_by_tanzila_beauty_salon</a></p></div></div>
+<p style="margin-top:22px;opacity:.75">© Shine Beauty Salon by Tanzila, Faisalabad. All rights reserved.</p></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+function sendEnquiry(ev){ev.preventDefault();const n=document.getElementById('eq-name').value,m=document.getElementById('eq-msg').value;
+const text=encodeURIComponent('Assalam o Alaikum, main '+n+'. '+m);
+window.open('https://instagram.com/shine_by_tanzila_beauty_salon'+('https://instagram.com/shine_by_tanzila_beauty_salon'.includes('wa.me')?'?text='+text:''),'_blank');return false;}
+</script></body></html>
