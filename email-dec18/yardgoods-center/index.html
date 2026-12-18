@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Yardgoods Center</title><meta name="description" content="Fabric, yarn and sewing — under one roof since 1949.">
+<style>
+:root{--acc:#7a2e2e;--acc2:#c99a3c;--bg:#f7efe3;--dark:#2b1d16}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--dark);line-height:1.6}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--acc2)}
+nav b{font-size:1.25rem;color:var(--acc);letter-spacing:.02em}
+nav .links{display:flex;gap:22px}nav a{color:var(--dark);text-decoration:none;font-weight:600}
+nav a.on{color:var(--acc);border-bottom:3px solid var(--acc2)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:30}
+.burger span{display:block;height:3px;background:var(--acc);margin:7px 6px;border-radius:3px;transition:.35s}
+body.open .burger span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+body.open .burger span:nth-child(2){opacity:0}
+body.open .burger span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+@media(max-width:760px){.burger{display:block}nav .links{position:fixed;inset:0;background:var(--dark);flex-direction:column;align-items:center;justify-content:center;gap:30px;opacity:0;pointer-events:none;transition:.4s}
+nav .links a{color:#fff;font-size:1.6rem;transform:translateY(18px);opacity:0;transition:.45s}
+body.open nav .links{opacity:1;pointer-events:auto}body.open nav .links a{transform:none;opacity:1}
+body.open nav .links a:nth-child(2){transition-delay:.06s}body.open nav .links a:nth-child(3){transition-delay:.12s}body.open nav .links a:nth-child(4){transition-delay:.18s}}
+.hero{min-height:86vh;display:grid;align-items:center;padding:90px 6vw;color:#fff;position:relative;overflow:hidden;
+background:radial-gradient(900px 500px at 85% 10%,color-mix(in srgb,var(--acc2) 55%,transparent),transparent 60%),linear-gradient(135deg,var(--dark),var(--acc) 70%)}
+.hero:after{content:"";position:absolute;inset:auto -10% -45% -10%;height:60%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 35%,transparent),transparent);pointer-events:none}
+.kicker{text-transform:uppercase;letter-spacing:.28em;font-size:.8rem;color:var(--acc2);font-weight:700}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;max-width:900px;margin:14px 0}
+.hero p{font-size:1.2rem;max-width:640px;opacity:.92}
+.cta{display:inline-block;background:var(--acc2);color:#fff;padding:15px 32px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:28px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.cta.alt{background:transparent;border:2px solid #fff;margin-left:12px}
+section{padding:76px 6vw}h2{font-size:clamp(2rem,4.6vw,3.1rem);color:var(--acc);margin-bottom:16px;line-height:1.1}
+.lead{font-size:1.12rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:38px}
+.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 18px 45px rgba(0,0,0,.10);border-top:5px solid var(--acc2)}
+.card h3{color:var(--acc);margin-bottom:8px;font-size:1.25rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.tile{min-height:190px;border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;font-weight:700;font-size:1.2rem}
+.tile:nth-child(odd){background:linear-gradient(140deg,var(--acc),var(--dark))}
+.tile:nth-child(even){background:linear-gradient(140deg,var(--acc2),var(--acc))}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:40px}.stats b{font-size:2.3rem;color:var(--acc);display:block;line-height:1}
+.stats span{opacity:.75}
+.banner{padding:80px 6vw;text-align:center;color:#fff;background:linear-gradient(120deg,var(--acc),var(--dark))}
+.banner h2{color:#fff}
+details{background:#fff;border-radius:14px;padding:20px 24px;margin-top:14px;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+summary{font-weight:700;color:var(--acc);cursor:pointer;font-size:1.05rem}
+details p{margin-top:10px}
+form{max-width:560px;display:grid;gap:14px;margin-top:30px}
+input,textarea{padding:15px;border:1px solid #ccc;border-radius:12px;font:inherit;width:100%;background:#fff}
+button.send{background:var(--acc);color:#fff;border:0;padding:16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+footer{background:var(--dark);color:#fff;padding:56px 6vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+footer b{color:var(--acc2);font-size:1.15rem}footer a{color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<nav><b>Yardgoods Center</b><button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="links"><a href="index.html" class=on>Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
+<header class="hero"><div><p class="kicker">60 Concourse W · Waterville, ME</p><h1>Yardgoods Center</h1>
+<p>Fabric, yarn and sewing — under one roof since 1949.</p><a class="cta" href="services.html">Explore what we offer</a><a class="cta alt" href="contact.html">Get in touch</a></div></header>
+<section><h2 class="reveal">Welcome to Yardgoods Center</h2><p class="lead reveal">A family shop since 1949, Yardgoods Center celebrated its 75th anniversary with two departments under one roof: fabric and sewing on one side, and a yarn department with its own entrance, run by Joyce Vlodek Atkins.</p><div class="stats"><div><b>1949</b><span>family shop since</span></div><div><b>75</b><span>years celebrated</span></div><div><b>2</b><span>departments, one roof</span></div></div></section>
+<section><h2 class="reveal">What you'll find here</h2><div class="grid"><div class="card reveal"><h3>Quilting fabrics</h3><p>Cottons and quilting ranges for patchwork, dressmaking and home projects, with notions to match.</p></div><div class="card reveal"><h3>Yarn department</h3><p>Its own entrance and its own welcome — yarns for knitting and crochet, chosen by people who make.</p></div><div class="card reveal"><h3>Sewing notions</h3><p>Thread, needles, patterns and the small essentials that keep a project moving.</p></div><div class="card reveal"><h3>Advice in store</h3><p>Bring your pattern or your half-finished piece; the team will help you match fabric, yarn and tools.</p></div></div></section>
+<section><h2 class="reveal">Inside the shop</h2><p class="lead reveal">A glimpse of Waterville, Maine — come and see it in person.</p><div class="tiles"><div class="tile reveal">Quilting cottons</div><div class="tile reveal">Yarn wall</div><div class="tile reveal">Sewing notions</div><div class="tile reveal">75 years family-run</div></div></section>
+<section><h2 class="reveal">Why people choose us</h2><div class="grid"><div class="card reveal"><h3>Since 1949</h3><p>Three generations of makers have shopped here — that history is in every aisle.</p></div><div class="card reveal"><h3>Two departments</h3><p>Fabric and yarn each get proper space, so neither feels like an afterthought.</p></div><div class="card reveal"><h3>See it before you buy</h3><p>Real cloth and real skeins, in real light — no guessing from a screen.</p></div></div></section>
+<section><h2 class="reveal">Good questions</h2><details><summary>Where are you?</summary><p>60 Concourse W, Waterville, Maine. The fabric side is open Tuesday to Saturday, 10am–4pm.</p></details><details><summary>Can I check stock before visiting?</summary><p>Email us with what you are looking for and we will tell you what is on the shelves.</p></details><details><summary>Do you run classes?</summary><p>Ask in store or by email about current class plans and sewing help.</p></details></section>
+<div class="banner"><h2>Planning a visit?</h2><p>60 Concourse W, Waterville, ME · Fabric side Tue–Sat 10am–4pm</p><a class="cta" href="contact.html">Ask us anything</a></div>
+<footer><div><b>Yardgoods Center</b><p>Fabric, yarn and sewing — under one roof since 1949.</p></div>
+<div><b>Visit</b><p>60 Concourse W, Waterville, ME · Fabric side Tue–Sat 10am–4pm</p></div>
+<div><b>Contact</b><p><a href="mailto:yardgoodscenterfabric@gmail.com">yardgoodscenterfabric@gmail.com</a></p><p><a href="contact.html">Send an enquiry</a></p></div>
+<div><b>Explore</b><p><a href="services.html">Services</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></p></div>
+</footer><script>
+const b=document.querySelector('.burger');b.addEventListener('click',()=>document.body.classList.toggle('open'));
+document.querySelectorAll('nav .links a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
