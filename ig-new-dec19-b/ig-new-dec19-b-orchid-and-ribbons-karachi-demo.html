@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchid &amp; Ribbons — Custom Gift Boxes, Bouquets &amp; Hampers in Karachi</title>
+<style>:root{--accent:#8a3b5e;--accent2:#eec3d4;--bg:#fdf4f8;--dark:#3a1626;--radius:120px 120px 18px 18px}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--dark)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--accent2)}
+nav b{font-size:1.2rem;color:var(--accent)}nav .links{display:flex;gap:16px;flex-wrap:wrap}
+nav .links button{background:none;border:0;font:inherit;cursor:pointer;color:var(--dark);padding:6px 2px}nav .links button.active{color:var(--accent);border-bottom:3px solid var(--accent2);font-weight:bold}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:6px}
+.burger span{display:block;width:28px;height:3px;background:var(--accent);border-radius:2px;transition:transform .35s ease,opacity .3s ease}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+@media(max-width:760px){
+ .burger{display:flex}
+ nav .links{position:absolute;top:100%;right:0;left:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--accent2);padding:0 5vw;max-height:0;overflow:hidden;transition:max-height .45s ease,padding .45s ease}
+ nav .links.open{max-height:520px;padding:12px 5vw 18px}
+ nav .links button{text-align:left;padding:12px 2px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
+ nav .links.open button{opacity:1;transform:none}
+ nav .links.open button:nth-child(1){transition-delay:.05s}nav .links.open button:nth-child(2){transition-delay:.12s}
+ nav .links.open button:nth-child(3){transition-delay:.19s}nav .links.open button:nth-child(4){transition-delay:.26s}
+ nav .links.open button:nth-child(5){transition-delay:.33s}nav .links.open button:nth-child(6){transition-delay:.40s}
+ nav .links.open button:nth-child(7){transition-delay:.47s}
+}
+.page{display:none}.page.active{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.55)),url('images/ig-new-dec19-b-orchid-and-ribbons-karachi/img1.jpg') center/cover fixed}
+.hero h1{font-size:clamp(2.3rem,7vw,5rem);line-height:1.02;max-width:900px}.hero p{font-size:1.12rem;max-width:680px;margin:22px auto;line-height:1.6}
+.cta{display:inline-block;background:var(--accent2);color:var(--dark);padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font:inherit}
+section{padding:64px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.10)}.card img{width:100%;height:220px;object-fit:cover}.card div{padding:22px}.card h3{color:var(--accent);margin-bottom:8px}.card p{line-height:1.55}
+h2{font-size:clamp(2rem,5vw,3.3rem);color:var(--accent);margin-bottom:18px}.lead{font-size:1.08rem;line-height:1.7;max-width:760px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}.stats b{font-size:2.1rem;color:var(--accent);display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}@media(max-width:760px){.split{grid-template-columns:1fr}.hero{background-attachment:scroll}}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius)}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.why li,.faq div{background:#fff;border-radius:var(--radius);padding:20px 24px;box-shadow:0 12px 32px rgba(0,0,0,.08);margin-bottom:16px;line-height:1.6;list-style:none}
+.faq h3{color:var(--accent);margin-bottom:6px}
+footer{padding:40px 6vw;background:var(--dark);color:#fff}footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:22px}footer a{color:var(--accent2)}footer p{line-height:1.7}
+.contactbox{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 18px 45px rgba(0,0,0,.10);max-width:720px}.contactbox p{margin:12px 0;line-height:1.6}
+.enquiry input,.enquiry textarea{width:100%;padding:13px 16px;margin:8px 0 16px;border:1px solid var(--accent2);border-radius:12px;font:inherit;background:var(--bg)}
+</style></head><body>
+<nav><b>Orchid &amp; Ribbons</b><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="links" id="navlinks"><button data-page="home" class="active">Home</button><button data-page="services">Services</button><button data-page="about">About</button><button data-page="gallery">Gallery</button><button data-page="why">Why Us</button><button data-page="faq">FAQ</button><button data-page="contact">Contact</button></div></nav>
+<main>
+<div class="page active" id="page-home">
+<header class="hero"><div><p>Custom Gift Boxes, Bouquets &amp; Hampers · Karachi</p><h1>Wrapped in love, tied with a ribbon — Karachi</h1><p>Custom gift boxes, bouquets and hampers in Karachi for weddings, nikah favours, baby showers, newborns and birthdays. DM on Instagram to customise your gift basket.</p><a class="cta" href="https://instagram.com/orchid_and_ribbons">DM to Order</a></div></header>
+<section><h2>Featured</h2><div class="grid"><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img2.jpg" alt="Gift Boxes"><div><h3>Gift Boxes</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img3.jpg" alt="Bouquets"><div><h3>Bouquets</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img4.jpg" alt="Hampers"><div><h3>Hampers</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img5.jpg" alt="Nikah Favours"><div><h3>Nikah Favours</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img6.jpg" alt="Birthday Goodie Bags"><div><h3>Birthday Goodie Bags</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article></div><div class="stats"><div><b>4,896</b>Instagram followers</div><div><b>45</b>Posts</div><div><b>Karachi</b>Custom gifting studio</div></div></section>
+<section><h2>Why Orchid &amp; Ribbons</h2><ul class="why"><li class="reveal">Every gift hand-styled, not mass-packed</li><li class="reveal">Weddings, nikah, baby shower and birthdays</li><li class="reveal">Tulle, pearl and satin-ribbon detailing</li><li class="reveal">Based in Karachi, Pakistan</li></ul></section>
+</div>
+<div class="page" id="page-services"><section><h2>Services</h2><p class="lead">Custom gift boxes, bouquets and hampers in Karachi for weddings, nikah favours, baby showers, newborns and birthdays. DM on Instagram to customise your gift basket.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img2.jpg" alt="Custom Gift Boxes"><div><h3>Custom Gift Boxes</h3><p>Gift boxes hand-styled around the person and the occasion.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img3.jpg" alt="Bouquets &amp; Hampers"><div><h3>Bouquets &amp; Hampers</h3><p>Bouquets and hampers with tulle, pearl accents and satin ribbons.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img4.jpg" alt="Wedding &amp; Nikah Favours"><div><h3>Wedding &amp; Nikah Favours</h3><p>Wedding and nikah favours, wrapped beautifully for your guests.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img5.jpg" alt="Baby Shower &amp; Birthdays"><div><h3>Baby Shower &amp; Birthdays</h3><p>Baby shower, newborn and birthday gifts, including customised goodie bags.</p></div></article></div></section></div>
+<div class="page" id="page-about"><section class="split"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img6.jpg" alt="Orchid &amp; Ribbons"><div><h2>About Orchid &amp; Ribbons</h2><p class="lead">Orchid &amp; Ribbons is a Karachi gifting studio for custom gift boxes, bouquets and hampers — weddings, nikah favours, baby showers, newborns and birthdays. Recent work includes a blush-pink birthday basket with tulle and pearl accents and customised birthday goodie bags. Orders start with an Instagram DM.</p><div class="stats"><div><b>4,896</b>Instagram followers</div><div><b>45</b>Posts</div><div><b>Karachi</b>Custom gifting studio</div></div></div></section></div>
+<div class="page" id="page-gallery"><section><h2>Gallery</h2><p class="lead">Highlights from Orchid &amp; Ribbons in Karachi — see the latest work on Instagram <a href="https://instagram.com/orchid_and_ribbons">@orchid_and_ribbons</a>.</p><br><div class="grid"><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img2.jpg" alt="Gift Boxes"><div><h3>Gift Boxes</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img3.jpg" alt="Bouquets"><div><h3>Bouquets</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img4.jpg" alt="Hampers"><div><h3>Hampers</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img5.jpg" alt="Nikah Favours"><div><h3>Nikah Favours</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article><article class="card reveal"><img src="images/ig-new-dec19-b-orchid-and-ribbons-karachi/img6.jpg" alt="Birthday Goodie Bags"><div><h3>Birthday Goodie Bags</h3><p>By Orchid &amp; Ribbons, Karachi.</p></div></article></div></section></div>
+<div class="page" id="page-why"><section><h2>Why Us</h2><p class="lead">Orchid &amp; Ribbons is a Karachi gifting studio for custom gift boxes, bouquets and hampers — weddings, nikah favours, baby showers, newborns and birthdays. Recent work includes a blush-pink birthday basket with tulle and pearl accents and customised birthday goodie bags. Orders start with an Instagram DM.</p><br><ul class="why"><li class="reveal">Every gift hand-styled, not mass-packed</li><li class="reveal">Weddings, nikah, baby shower and birthdays</li><li class="reveal">Tulle, pearl and satin-ribbon detailing</li><li class="reveal">Based in Karachi, Pakistan</li></ul><div class="stats"><div><b>4,896</b>Instagram followers</div><div><b>45</b>Posts</div><div><b>Karachi</b>Custom gifting studio</div></div></section></div>
+<div class="page" id="page-faq"><section><h2>Frequently Asked Questions</h2><div class="faq"><div class="reveal"><h3>How do I order?</h3><p>DM @orchid_and_ribbons on Instagram with the occasion.</p></div><div class="reveal"><h3>What occasions do you cover?</h3><p>Weddings, nikah favours, baby showers, newborns and birthdays.</p></div><div class="reveal"><h3>Can I customise?</h3><p>Yes — custom gift boxes, bouquets and hampers are the speciality.</p></div></div></section></div>
+<div class="page" id="page-contact"><section><h2>Contact &amp; Enquiry</h2><div class="contactbox"><p><b>Orchid &amp; Ribbons</b> — Custom Gift Boxes, Bouquets &amp; Hampers</p><p>Instagram: <a href="https://instagram.com/orchid_and_ribbons">@orchid_and_ribbons</a></p><p>Location: Karachi</p>
+<form class="enquiry" onsubmit="return sendEnquiry(event)"><label>Your name<input id="eq-name" required></label><label>What do you need?<textarea id="eq-msg" rows="3" required></textarea></label><button class="cta" type="submit">Send Enquiry</button></form>
+<p><a class="cta" href="https://instagram.com/orchid_and_ribbons">DM to Order</a></p></div></section></div>
+</main>
+<footer><div class="cols"><div><p><b>Orchid &amp; Ribbons</b></p><p>Custom Gift Boxes, Bouquets &amp; Hampers</p><p>Karachi</p></div>
+<div><p>Home · Services · About · Gallery · Why Us · FAQ · Contact</p><p>Instagram: <a href="https://instagram.com/orchid_and_ribbons">@orchid_and_ribbons</a></p></div></div>
+<p style="margin-top:22px;opacity:.75">© Orchid &amp; Ribbons, Karachi. All rights reserved.</p></footer>
+<script>
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navlinks.classList.toggle('open');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('nav .links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+burger.classList.remove('open');navlinks.classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});observe();}
+document.querySelectorAll('nav .links button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+observe();
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h&&document.getElementById('page-home').classList.contains('active'))h.style.backgroundPositionY=(window.scrollY*.35)+'px'},{passive:true});
+function sendEnquiry(ev){ev.preventDefault();const n=document.getElementById('eq-name').value,m=document.getElementById('eq-msg').value;
+const text=encodeURIComponent('Assalam o Alaikum, main '+n+'. '+m);
+window.open('https://instagram.com/orchid_and_ribbons'+('https://instagram.com/orchid_and_ribbons'.includes('wa.me')?'?text='+text:''),'_blank');return false;}
+</script></body></html>
