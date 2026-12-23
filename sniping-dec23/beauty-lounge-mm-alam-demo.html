@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Beauty Aesthetics and Lounge — MM Alam Road, Lahore</title><meta name="description" content="The Beauty Aesthetics and Lounge — 90-B MM Alam Road Gulberg Lahore. Bridal packages, party makeup aur hair services."><style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+:root{--bg:#070b16;--surface:#0d1528;--text:#f5f1e8;--muted:#b8b2a4;--accent:#f5a623;--accent2:#ffd27a;--line:rgba(255,255,255,.14)}
+body.light{--bg:#fff8f6;--surface:#fff;--text:#3a2328;--muted:#7a5c63;--accent:#c76b7a;--accent2:#e8b4a0;--line:rgba(90,40,50,.15)}
+body.charcoal{--bg:#111114;--surface:#1a1a1e;--accent:#c9a24b;--accent2:#e8cf8f}
+a{color:inherit;text-decoration:none}.sans,nav,.btn,.card p,.faq p,.stat span,footer,form{font-family:Arial,Helvetica,sans-serif}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);backdrop-filter:blur(8px)}
+body.light header{background:linear-gradient(180deg,rgba(255,248,246,.9),transparent)}
+.logo{font-size:1.25rem;letter-spacing:.08em}.logo b{color:var(--accent)}
+nav.desktop{display:flex;gap:28px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}nav.desktop a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;position:relative;z-index:60}
+.burger span{display:block;height:2px;background:var(--text);margin:7px 4px;transition:.45s cubic-bezier(.7,0,.2,1)}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mobile{position:fixed;inset:0;background:var(--bg);z-index:55;display:flex;flex-direction:column;justify-content:center;padding:10vw;gap:8px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mobile.open{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.mobile a{font-size:2.2rem;opacity:0;transform:translateY(24px) rotateX(40deg);transition:.5s}
+.mobile.open a{opacity:1;transform:none}.mobile.open a:nth-child(1){transition-delay:.15s}.mobile.open a:nth-child(2){transition-delay:.23s}.mobile.open a:nth-child(3){transition-delay:.31s}.mobile.open a:nth-child(4){transition-delay:.39s}.mobile.open a:nth-child(5){transition-delay:.47s}.mobile.open a:nth-child(6){transition-delay:.55s}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:130px 5vw 80px;perspective:1200px;overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=80&auto=format&fit=crop') center/cover;transform:scale(1.08);will-change:transform}
+.hero-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,8,16,.82) 22%,rgba(5,8,16,.08) 68%),linear-gradient(0deg,var(--bg),transparent 40%)}
+body.light .hero-bg:after{background:linear-gradient(100deg,rgba(255,248,246,.82) 26%,rgba(255,248,246,.05) 70%),linear-gradient(0deg,var(--bg),transparent 40%)}
+.hero-in{position:relative;max-width:760px;transform-style:preserve-3d}
+.kicker{font-family:Arial;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);font-size:.75rem;margin-bottom:20px}
+h1{font-size:clamp(2.8rem,7.5vw,6rem);line-height:.98;font-weight:400}h1 em{color:var(--accent);font-style:italic}
+.hero p{font-family:Arial;font-size:1.1rem;line-height:1.7;color:var(--muted);max-width:560px;margin:26px 0 34px}
+.btn{display:inline-block;padding:16px 30px;border-radius:999px;background:var(--accent);color:#111;font-weight:bold;letter-spacing:.05em;transition:.3s;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:10px}
+.stats{display:flex;gap:38px;margin-top:52px;flex-wrap:wrap}.stat b{font-size:2rem;color:var(--accent2);display:block}.stat span{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+section{padding:110px 5vw;max-width:1280px;margin:auto}
+.sec-head{max-width:700px;margin-bottom:52px}.sec-head h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:400;line-height:1.1}.sec-head p{font-family:Arial;color:var(--muted);line-height:1.7;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;perspective:1000px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px;transition:transform .25s ease,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--accent)}.card .ico{font-size:2rem;color:var(--accent)}.card h3{font-size:1.45rem;font-weight:400;margin:16px 0 10px}.card p{color:var(--muted);line-height:1.65;font-size:.95rem}.price{font-family:Arial;color:var(--accent);font-weight:bold;margin-top:18px;font-size:1.15rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split img{width:100%;height:560px;object-fit:cover;border-radius:26px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.split h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.12}.split p{font-family:Arial;color:var(--muted);line-height:1.8;margin:20px 0}
+.checks{font-family:Arial;line-height:2;list-style:none}.checks li:before{content:'✦ ';color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery figure{overflow:hidden;border-radius:20px;height:340px;position:relative}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.gallery figure:hover img{transform:scale(1.12) rotate(1deg)}
+.gallery figcaption{position:absolute;left:18px;bottom:16px;font-family:Arial;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px #000}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;white-space:nowrap}.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}@keyframes scroll{to{transform:translateX(-50%)}}
+.quote{font-size:1.25rem;line-height:1.6;font-style:italic}.who{font-family:Arial;color:var(--accent);margin-top:20px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.faq{border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line);padding:24px 4px}.faq summary{cursor:pointer;font-size:1.25rem;list-style:none}.faq summary:after{content:'+';float:right;color:var(--accent)}.faq p{color:var(--muted);line-height:1.7;margin-top:14px;max-width:760px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:50px}
+form{display:grid;gap:14px}input,select,textarea{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem;width:100%}
+footer{border-top:1px solid var(--line);padding:60px 5vw 34px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;color:var(--muted);line-height:1.9;font-size:.92rem}
+footer h4{color:var(--text);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;font-size:.8rem}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:50;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 16px 36px rgba(0,0,0,.4);animation:pulse 2.4s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.reveal{opacity:0;transform:translateY(46px) rotateX(8deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){nav.desktop{display:none}.burger{display:block}.split,.contact{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery figure{height:230px}footer{grid-template-columns:1fr}.split img{height:380px}.btn.ghost{margin:12px 0 0}}
+</style></head>
+<body class="light">
+<header><a class="logo" href="#home">THE BEAUTY <b>LOUNGE</b></a>
+<nav class="desktop"><a href="#services">Packages</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#why">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<nav class="mobile"><a href="#services">Packages</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#why">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+
+<section class="hero" id="home" style="max-width:none"><div class="hero-bg"></div><div class="hero-in">
+<div class="kicker">MM Alam Road · Gulberg · Lahore</div><h1>Aapka Din,<br><em>Aapki</em> Chamak.</h1><p>Mehndi, Barat aur Walima — teen royal looks, aik mukammal bridal journey. The Beauty Aesthetics and Lounge, MM Alam Road par, aapke khaas din ke liye tayyar hai.</p>
+<a class="btn" href="https://wa.me/923266083013" target="_blank">💬 WhatsApp Karein</a><a class="btn ghost" href="#services">Packages Dekhein ↓</a>
+<div class="stats"><div class="stat"><b>3 Looks</b><span>Mehndi·Barat·Walima</span></div><div class="stat"><b>MM Alam</b><span>Road, Gulberg</span></div><div class="stat"><b>11–8</b><span>Rozana</span></div></div></div></section>
+
+<div class="marquee"><div>Bridal Packages &nbsp;✦&nbsp; Party Makeup &nbsp;✦&nbsp; Hair Rebonding &nbsp;✦&nbsp; Mehndi Look &nbsp;✦&nbsp; Barat Look &nbsp;✦&nbsp; Walima Look &nbsp;✦&nbsp; Nikkah Makeup &nbsp;✦&nbsp; Bridal Packages &nbsp;✦&nbsp; Party Makeup &nbsp;✦&nbsp; Hair Rebonding &nbsp;✦&nbsp; Mehndi Look &nbsp;✦&nbsp; Barat Look &nbsp;✦&nbsp; Walima Look &nbsp;✦&nbsp; Nikkah Makeup &nbsp;✦&nbsp;</div></div>
+
+<section id="services"><div class="sec-head reveal"><div class="kicker">Packages</div><h2>Packages Aur Qeematein</h2><p>Saaf qeematein, koi chhupa kharcha nahi. Booking ke liye WhatsApp karein — bridal dates jaldi bhar jati hain.</p></div>
+<div class="grid"><article class="card reveal"><div class="ico">👑</div><h3>Senior Bridal Deal</h3><p>Mehndi + Barat senior bridal package — hamari sab se mashhoor deal.</p><div class=price>Rs 44,999</div></article><article class="card reveal"><div class="ico">💄</div><h3>Signature Party Makeup</h3><p>Party aur events ke liye signature glam look.</p><div class=price>Rs 7,999</div></article><article class="card reveal"><div class="ico">💇‍♀️</div><h3>Hair Rebonding</h3><p>Rebonding ke saath free haircut shamil.</p><div class=price>Rs 8,399</div></article><article class="card reveal"><div class="ico">🌿</div><h3>Mehndi Bridal Look</h3><p>Rangon bhara mehndi look — hairstyling ke saath.</p><div class=price>Package WhatsApp par</div></article><article class="card reveal"><div class="ico">✨</div><h3>Barat Bridal Look</h3><p>Royal barat makeup — aapke din ka sab se khaas look.</p><div class=price>Package WhatsApp par</div></article><article class="card reveal"><div class="ico">🌸</div><h3>Walima & Nikkah Looks</h3><p>Naram, elegant walima aur nikkah makeup.</p><div class=price>Package WhatsApp par</div></article></div></section>
+
+<section id="about"><div class="split"><img class="reveal" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1400&q=80&auto=format&fit=crop" alt="The Beauty Aesthetics and Lounge"><div class="reveal">
+<div class="kicker">About Us</div><h2>MM Alam Road Ka Apna Salon</h2><p>The Beauty Aesthetics and Lounge 90-B MM Alam Road, Gulberg Lahore mein hai — sheher ki sab se premium salon strip par. Bridal journey ke teenon looks aik hi jagah, aik hi team ke saath.</p><ul class="checks"><li>90-B, MM Alam Road, Gulberg, Lahore</li><li>Mehndi, Barat, Walima — mukammal bridal journey</li><li>Saaf package qeematein</li><li>Rozana 11am–8pm khula</li></ul>
+<p style="margin-top:24px"><a class="btn" href="#contact">Free Mashwara Lein</a></p></div></div></section>
+
+<section id="gallery"><div class="sec-head reveal"><div class="kicker">Gallery</div><h2>Chamakti Jhalkiyan</h2></div><div class="gallery"><figure class="reveal"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=80&auto=format&fit=crop" alt="Salon" loading="lazy"><figcaption>Salon</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1400&q=80&auto=format&fit=crop" alt="Makeup" loading="lazy"><figcaption>Makeup</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1400&q=80&auto=format&fit=crop" alt="Hair Studio" loading="lazy"><figcaption>Hair Studio</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=1400&q=80&auto=format&fit=crop" alt="Bridal Glow" loading="lazy"><figcaption>Bridal Glow</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=1400&q=80&auto=format&fit=crop" alt="The Big Day" loading="lazy"><figcaption>The Big Day</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1400&q=80&auto=format&fit=crop" alt="Beauty Essentials" loading="lazy"><figcaption>Beauty Essentials</figcaption></figure></div></section>
+
+<section id="why"><div class="sec-head reveal"><div class="kicker">Why Us</div><h2>Dulhanain Hum Par Bharosa Karti Hain</h2><p>Teen looks, aik team, saaf qeemat — is liye bridal dates pehle bhar jati hain.</p></div>
+<div class="grid"><article class="card reveal"><p class="quote">“Mehndi se Walima tak teenon looks aik se barh kar aik thay. Photos mein kamaal aya.”</p><div class="who">Bridal client, Lahore</div></article><article class="card reveal"><p class="quote">“Party makeup Rs 7,999 mein itna acha — sab ne poocha kahan se karwaya.”</p><div class="who">Party makeup client</div></article><article class="card reveal"><p class="quote">“Rebonding ke saath haircut free mila, baal bilkul smooth ho gaye.”</p><div class="who">Hair client</div></article></div></section>
+
+<section id="faq"><div class="sec-head reveal"><div class="kicker">FAQ</div><h2>Aksar Poochay Janay Walay Sawal</h2></div>
+<div class="faq"><details class="reveal"><summary>Senior bridal deal mein kya shamil hai?</summary><p>Senior Mehndi + Barat bridal package Rs 44,999 mein. Mukammal tafseel WhatsApp par mil jayegi.</p></details><details class="reveal"><summary>Party makeup ki qeemat kya hai?</summary><p>Signature Party Makeup Rs 7,999 hai.</p></details><details class="reveal"><summary>Rebonding kitne ki hai?</summary><p>Hair Rebonding Rs 8,399 hai, free haircut ke saath.</p></details><details class="reveal"><summary>Booking kaise hogi aur salon kahan hai?</summary><p>WhatsApp par date confirm karein. Salon: 90-B MM Alam Road, Gulberg, Lahore — rozana 11am–8pm.</p></details></div></section>
+
+<section id="contact"><div class="contact reveal"><div><div class="kicker">Contact / Enquiry</div>
+<h2 style="font-size:2.4rem;font-weight:400;line-height:1.15">Apni Date Book Karein</h2>
+<p class="sans" style="color:var(--muted);line-height:1.9;margin-top:20px">📍 90-B, MM Alam Road, Gulberg, Lahore<br>📞 <a href="tel:+923266083013">0326 6083013</a><br>🕐 Rozana 11am–8pm<br>📷 Instagram: @the_beauty_lounge_02</p>
+<p style="margin-top:26px"><a class="btn" href="https://wa.me/923266083013" target="_blank">💬 WhatsApp Par Baat Karein</a></p></div>
+<form><input name="name" placeholder="Aapka naam" required><input name="phone" placeholder="Mobile number" required>
+<select name="service"><option>Senior Bridal Deal</option><option>Signature Party Makeup</option><option>Hair Rebonding</option><option>Mehndi Bridal Look</option><option>Barat Bridal Look</option><option>Walima & Nikkah Looks</option></select><textarea name="message" rows="4" placeholder="Apni requirement likhein…"></textarea>
+<button class="btn" type="submit">WhatsApp Par Enquiry Bhejein →</button></form></div></section>
+
+<footer><div><div class="logo">THE BEAUTY <b>LOUNGE</b></div><p style="margin-top:14px">The Beauty Aesthetics and Lounge — 90-B MM Alam Road Gulberg Lahore. Bridal packages, party makeup aur hair services.</p></div>
+<div><h4>Quick Links</h4><a href="#services">Packages</a><br><a href="#about">About</a><br><a href="#gallery">Gallery</a><br><a href="#faq">FAQ</a><br><a href="#contact">Contact</a></div>
+<div><h4>Contact</h4>90-B, MM Alam Road, Gulberg, Lahore<br><a href="tel:+923266083013">0326 6083013</a><br>Rozana 11am–8pm</div>
+<div class="copy">© 2026 The Beauty Aesthetics and Lounge. All rights reserved. &nbsp;|&nbsp; Demo website concept — final details business se confirm karein.</div></footer>
+<a class="wa-float" href="https://wa.me/923266083013" target="_blank" aria-label="WhatsApp">💬</a>
+<script>
+const b=document.querySelector('.burger'),m=document.querySelector('.mobile');
+b.onclick=()=>{b.classList.toggle('open');m.classList.toggle('open')};
+m.querySelectorAll('a').forEach(a=>a.onclick=()=>{b.classList.remove('open');m.classList.remove('open')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const y=scrollY;document.querySelector('.hero-bg').style.transform=`translateY(${y*.32}px) scale(1.15)`;
+document.querySelector('.hero-in').style.transform=`translateY(${y*.14}px)`},{passive:true});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+const msg=encodeURIComponent(`Assalam o Alaikum, mera naam ${f.get('name')} hai. Mujhe ${f.get('service')} ke baare mein details chahiye. ${f.get('message')||''}`);
+open(`https://wa.me/923266083013?text=${msg}`,'_blank')});
+</script></body></html>
